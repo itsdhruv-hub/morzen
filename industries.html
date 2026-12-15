@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Industries &amp; Applications Served | Morzen Industries</title>
+  <meta name="description" content="Industries served by Morzen Industries: Chemical &amp; Petrochemical, Hydraulic Machinery, Power &amp; Energy, Pharmaceuticals, Structural EPC, and Marine Facilities." />
+  <link rel="icon" type="image/png" href="gallery/logo-mark.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+  <link rel="stylesheet" href="styles.css" />
+  <script>try{var t=localStorage.getItem('morzen-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast__dot"></span>
+    <span class="toast__text" id="toastText">Copied to clipboard</span>
+  </div>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="brand-lockup" aria-label="Morzen Industries Home">
+        <span class="brand-lockup__emblem">
+          <img src="gallery/logo-mark.png" alt="Morzen Industries Emblem" width="44" height="49" />
+        </span>
+        <span class="brand-lockup__text">
+          <span class="brand-lockup__name">MORZEN</span>
+          <span class="brand-lockup__sub">INDUSTRIES</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="quality.html" class="nav-link">Quality</a>
+        <a href="industries.html" class="nav-link is-active">Industries</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <div class="theme-toggle" role="group" aria-label="Color theme">
+          <button type="button" class="theme-toggle__btn" data-theme-set="light" aria-pressed="false" title="Switch to Light Theme">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+            <span>Light</span>
+          </button>
+          <button type="button" class="theme-toggle__btn is-active" data-theme-set="dark" aria-pressed="true" title="Switch to Dark Theme">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span>Dark</span>
+          </button>
+        </div>
+        <a href="tel:+919033868727" class="nav-phone" title="Call Neel Mistry">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>+91 90338 68727</span>
+        </a>
+        <a href="contact.html#rfq" class="btn btn--gold btn--sm magnetic">
+          <span>Request Quote</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer__backdrop" id="drawerBackdrop"></div>
+    <div class="mobile-drawer__panel">
+      <div class="mobile-drawer__top">
+        <div class="brand-lockup">
+          <span class="brand-lockup__emblem">
+            <img src="gallery/logo-mark.png" alt="Morzen Industries Emblem" width="38" height="42" />
+          </span>
+          <span class="brand-lockup__text">
+            <span class="brand-lockup__name">MORZEN</span>
+            <span class="brand-lockup__sub">INDUSTRIES</span>
+          </span>
+        </div>
+        <button class="drawer-close" id="drawerCloseBtn" type="button" aria-label="Close navigation menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mobile-drawer__nav" aria-label="Mobile Navigation">
+        <a href="index.html" class="mobile-nav-link"><span>01</span> Home</a>
+        <a href="about.html" class="mobile-nav-link"><span>02</span> About Us</a>
+        <a href="products.html" class="mobile-nav-link"><span>03</span> Product Catalog</a>
+        <a href="quality.html" class="mobile-nav-link"><span>04</span> Quality &amp; Standards</a>
+        <a href="industries.html" class="mobile-nav-link"><span>05</span> Industries Served</a>
+        <a href="contact.html" class="mobile-nav-link"><span>06</span> Contact &amp; RFQ</a>
+      </nav>
+
+      <div class="mobile-drawer__footer">
+        <div class="theme-toggle theme-toggle--drawer" role="group" aria-label="Color theme">
+          <button type="button" class="theme-toggle__btn" data-theme-set="light" aria-pressed="false">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+            <span>Light</span>
+          </button>
+          <button type="button" class="theme-toggle__btn is-active" data-theme-set="dark" aria-pressed="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span>Dark</span>
+          </button>
+        </div>
+        <p class="mono-label">DIRECT CONTACT · NEEL MISTRY</p>
+        <a href="tel:+919033868727" class="mobile-contact-pill">+91 90338 68727</a>
+        <a href="mailto:morzen.industries@gmail.com" class="mobile-contact-pill">morzen.industries@gmail.com</a>
+        <p class="mobile-drawer__addr">306 Opal Square, Alkapuri, Vadodara – 390007</p>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ===================== PAGE HERO ===================== -->
+    <section class="page-hero">
+      <div class="page-hero__bg" aria-hidden="true">
+        <img src="gallery/connectors-hero.jpg" alt="" />
+      </div>
+      <div class="page-hero__grid" aria-hidden="true"></div>
+      <div class="container page-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span>Industries Served</span>
+        </nav>
+
+        <div class="hero__top-meta">
+          <span class="pill-badge">
+            <span class="pulse-dot"></span>
+            MISSION-CRITICAL SECTORS
+          </span>
+          <span class="mono-tag">CORROSION · PRESSURE · STRUCTURAL LOAD</span>
+        </div>
+
+        <h1 class="page-hero__title">
+          Engineered Supply Across <span class="hero__title-line--gold">Core Industrial Sectors.</span>
+        </h1>
+
+        <p class="page-hero__lead">
+          From corrosive chemical process corridors to high-impulse hydraulic machinery, discover how Morzen Industries pairs the right fasteners, fittings, connectors, and FRP cable trays to each operating environment.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== SECTOR MATRIX ===================== -->
+    <section class="section section--obsidian">
+      <div class="container">
+        <div class="products-header reveal-up">
+          <div>
+            <div class="section-eyebrow section-eyebrow--light">
+              <span class="eyebrow-line"></span>
+              <span>01 · SECTOR APPLICATIONS</span>
+            </div>
+            <h2 class="section-heading section-heading--light">
+              Filter by Division to See Sector Fit.
+            </h2>
+          </div>
+          <p class="products-header__sub">
+            Select a Morzen division below to highlight the industries and plant applications where those components perform best.
+          </p>
+        </div>
+
+        <div class="product-filter-bar reveal-up" role="tablist" aria-label="Filter Industries by Product Division">
+          <button class="filter-chip is-active" type="button" data-filter="all">All Sectors (06)</button>
+          <button class="filter-chip" type="button" data-filter="fasteners">Fasteners</button>
+          <button class="filter-chip" type="button" data-filter="fittings">Hydraulic Fittings</button>
+          <button class="filter-chip" type="button" data-filter="connectors">Connectors</button>
+          <button class="filter-chip" type="button" data-filter="frp">FRP Cable Trays</button>
+        </div>
+
+        <div class="industry-grid">
+          <article class="industry-card spotlight-card reveal-up" data-category="fasteners fittings frp">
+            <div class="industry-card__head">
+              <span class="mono-label">SECTOR // 01</span>
+              <span class="status-pill">Acid &amp; Alkali Zones</span>
+            </div>
+            <h3>Chemical &amp; Petrochemical</h3>
+            <p>
+              Process piping, reactor flanges, and corrosive plant cabling demand non-corroding bolting and electrically safe tray routing.
+            </p>
+            <div class="spec-tags">
+              <span>SS 316L Studs</span>
+              <span>Duplex Steel</span>
+              <span>FRP Ladder Trays</span>
+              <span>SS Pipe Fittings</span>
+            </div>
+            <div class="industry-card__footer">
+              <a href="products.html#frp" class="btn-link">View FRP &amp; SS Specs →</a>
+              <a href="contact.html?category=Fasteners,FRP%20Cable%20Trays%20%26%20Profiles&grade=SS%20316#rfq" class="btn-quote-mini">Quote Sector</a>
+            </div>
+          </article>
+
+          <article class="industry-card spotlight-card reveal-up" data-category="fittings connectors fasteners">
+            <div class="industry-card__head">
+              <span class="mono-label">SECTOR // 02</span>
+              <span class="status-pill">High Impulse</span>
+            </div>
+            <h3>Hydraulic Machinery &amp; OEMs</h3>
+            <p>
+              Earthmoving, presses, and fluid-power skids rely on vibration-proof hose terminations, rapid coupling changeovers, and high-tensile mounting.
+            </p>
+            <div class="spec-tags">
+              <span>Crimp Fittings</span>
+              <span>Quick-Disconnects</span>
+              <span>HT 10.9 / 12.9</span>
+              <span>BSP / JIC Adapters</span>
+            </div>
+            <div class="industry-card__footer">
+              <a href="products.html#connectors" class="btn-link">View Fluid Power →</a>
+              <a href="contact.html?category=Fittings,Connectors&grade=High-Tensile#rfq" class="btn-quote-mini">Quote Sector</a>
+            </div>
+          </article>
+
+          <article class="industry-card spotlight-card reveal-up" data-category="frp fasteners connectors">
+            <div class="industry-card__head">
+              <span class="mono-label">SECTOR // 03</span>
+              <span class="status-pill">Non-Conductive</span>
+            </div>
+            <h3>Power, Energy &amp; Substations</h3>
+            <p>
+              Switchyards, solar/wind balance-of-plant, and thermal stations require fire-retardant, non-conductive cable support and structural bolting.
+            </p>
+            <div class="spec-tags">
+              <span>FRP Perforated Trays</span>
+              <span>FRP Strut Profiles</span>
+              <span>HT 8.8 / 10.9 Bolts</span>
+              <span>Pneumatic Lines</span>
+            </div>
+            <div class="industry-card__footer">
+              <a href="products.html#frp" class="btn-link">View Tray Profiles →</a>
+              <a href="contact.html?category=FRP%20Cable%20Trays%20%26%20Profiles&grade=FRP#rfq" class="btn-quote-mini">Quote Sector</a>
+            </div>
+          </article>
+
+          <article class="industry-card spotlight-card reveal-up" data-category="fasteners fittings connectors frp">
+            <div class="industry-card__head">
+              <span class="mono-label">SECTOR // 04</span>
+              <span class="status-pill">Clean Process</span>
+            </div>
+            <h3>Pharmaceuticals &amp; Biotech</h3>
+            <p>
+              Sanitary utility lines, automated pneumatic actuators, and clean-utility trays demand low-carbon austenitic stainless and rust-free FRP.
+            </p>
+            <div class="spec-tags">
+              <span>SS 316 / 316L</span>
+              <span>Pneumatic Connectors</span>
+              <span>SS Instrumentation</span>
+              <span>FRP Cable Trays</span>
+            </div>
+            <div class="industry-card__footer">
+              <a href="products.html#fittings" class="btn-link">View SS Fittings →</a>
+              <a href="contact.html?category=Fittings,Connectors&grade=SS%20316#rfq" class="btn-quote-mini">Quote Sector</a>
+            </div>
+          </article>
+
+          <article class="industry-card spotlight-card reveal-up" data-category="fasteners frp">
+            <div class="industry-card__head">
+              <span class="mono-label">SECTOR // 05</span>
+              <span class="status-pill">Heavy Load</span>
+            </div>
+            <h3>Infrastructure, EPC &amp; Structural</h3>
+            <p>
+              Turnkey plant erection and steel structures depend on consistent DIN/ISO/ASTM/BS fasteners, anchor studs, and lightweight elevated tray spans.
+            </p>
+            <div class="spec-tags">
+              <span>Hex Bolts &amp; Studs</span>
+              <span>Alloy Steel</span>
+              <span>Custom Fabrication</span>
+              <span>FRP Ladder Trays</span>
+            </div>
+            <div class="industry-card__footer">
+              <a href="products.html#fasteners" class="btn-link">View Fasteners →</a>
+              <a href="contact.html?category=Fasteners,Custom%20Fabrication&grade=DIN#rfq" class="btn-quote-mini">Quote Sector</a>
+            </div>
+          </article>
+
+          <article class="industry-card spotlight-card reveal-up" data-category="fasteners fittings connectors frp">
+            <div class="industry-card__head">
+              <span class="mono-label">SECTOR // 06</span>
+              <span class="status-pill">Chloride Defense</span>
+            </div>
+            <h3>Marine, Coastal &amp; Offshore</h3>
+            <p>
+              Salt-spray exposure accelerates galvanic pitting — requiring molybdenum-rich SS 316/316L, Duplex steel bolting, and 100% corrosion-proof FRP trays.
+            </p>
+            <div class="spec-tags">
+              <span>Duplex Steel</span>
+              <span>SS 316L Fasteners</span>
+              <span>Hydraulic Couplings</span>
+              <span>FRP Support Struts</span>
+            </div>
+            <div class="industry-card__footer">
+              <a href="quality.html" class="btn-link">Compare Grades →</a>
+              <a href="contact.html?category=Fasteners,Fittings&grade=Duplex#rfq" class="btn-quote-mini">Quote Sector</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CHALLENGE-TO-SOLUTION MATRIX (IVORY) ===================== -->
+    <section class="section section--ivory">
+      <div class="container">
+        <div class="section-eyebrow reveal-up">
+          <span class="eyebrow-line"></span>
+          <span>02 · OPERATING CHALLENGE MATRIX</span>
+        </div>
+        <h2 class="section-heading section-heading--dark reveal-up" style="margin-bottom: 24px;">
+          Matching Plant Challenges to Morzen Specifications
+        </h2>
+
+        <div class="spec-table-wrap spec-table-wrap--light reveal-up">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Operating Challenge</th>
+                <th>Recommended Morzen Solution</th>
+                <th>Primary Material / Standard</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>High-Vibration &amp; Shear Torque Joints</strong></td>
+                <td>Allen Cap Screws, Heavy Hex Bolts &amp; Lock Nuts</td>
+                <td>High-Tensile 8.8 / 10.9 / 12.9 · DIN / ISO</td>
+              </tr>
+              <tr>
+                <td><strong>Hydraulic Surge &amp; Weeping Ports</strong></td>
+                <td>CNC Hydraulic Adapters, Crimp Fittings &amp; Quick-Disconnects</td>
+                <td>SS 316 / Carbon / Alloy · BSP / NPT / JIC</td>
+              </tr>
+              <tr>
+                <td><strong>Acidic Fumes &amp; Outdoor Cable Corrosion</strong></td>
+                <td>Ladder-Type &amp; Perforated Cable Trays + Strut Support Profiles</td>
+                <td>Fire-Retardant Fiberglass Reinforced Plastic (FRP)</td>
+              </tr>
+              <tr>
+                <td><strong>Chloride Pitting &amp; Elevated Temperatures</strong></td>
+                <td>Flange Studs, Pressure Fittings &amp; Specialty Fasteners</td>
+                <td>Duplex Steel, Alloy Steel (ASTM A193), SS 316L</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cta-banner reveal-up" style="margin-top: 40px;">
+          <div>
+            <span class="mono-label">PROJECT PROCUREMENT</span>
+            <h3>Have a Multi-Division Plant Requirement?</h3>
+            <p>Consolidate fasteners, hydraulic couplings, and FRP cable management into a single coordinated dispatch from Morzen Industries.</p>
+          </div>
+          <div class="cta-banner__actions">
+            <a href="contact.html#rfq" class="btn btn--gold btn--lg magnetic">Open RFQ Desk ↗</a>
+            <a href="about.html" class="btn btn--glass btn--lg">About Morzen</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container footer__top">
+      <div class="footer__brand">
+        <div class="footer__logo-card">
+          <img src="gallery/logo.png" alt="Morzen Industries" width="150" />
+        </div>
+        <p class="footer__tagline">Stronger Connections | Higher Performance</p>
+        <p class="footer__summary">
+          Industrial Products &amp; Engineering Solutions — Fasteners, Hydraulic &amp; SS Fittings, High-Pressure Connectors, and FRP Cable Trays.
+        </p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Product Divisions</h4>
+        <ul>
+          <li><a href="products.html#fasteners">Fasteners (Hex Bolts, Nuts, Studs)</a></li>
+          <li><a href="products.html#fittings">Hydraulic &amp; SS Fittings</a></li>
+          <li><a href="products.html#connectors">Connectors &amp; Quick Couplings</a></li>
+          <li><a href="products.html#frp">FRP Cable Trays &amp; Profiles</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Explore Morzen</h4>
+        <ul>
+          <li><a href="index.html">Home Showcase</a></li>
+          <li><a href="about.html">About Us &amp; Profile</a></li>
+          <li><a href="quality.html">Quality &amp; Standards</a></li>
+          <li><a href="industries.html">Industries Served</a></li>
+          <li><a href="contact.html">Contact &amp; RFQ Desk</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Corporate Office</h4>
+        <ul class="footer__contact-list">
+          <li><strong>Director:</strong> Neel Mistry</li>
+          <li><strong>Address:</strong> 306 Opal Square, Alkapuri, Vadodara – 390007</li>
+          <li><strong>Phone:</strong> <a href="tel:+919033868727">+91 90338 68727</a></li>
+          <li><strong>Email:</strong> <a href="mailto:morzen.industries@gmail.com">morzen.industries@gmail.com</a></li>
+          <li><strong>GSTIN:</strong> <code>24AKCPM5200E1ZU</code></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>&copy; <span id="yearNow"></span> Morzen Industries. All Rights Reserved.</p>
+      <p class="footer__domain">www.morzenindustries.com · Stronger Connections | Higher Performance</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

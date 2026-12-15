@@ -14,6 +14,7 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
 
   <link rel="stylesheet" href="styles.css" />
+  <script>try{var t=localStorage.getItem('morzen-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
 
   <!-- Import Map for Three.js, React Three Fiber & GSAP -->
   <script type="importmap">
@@ -40,9 +41,10 @@
         <svg class="preloader__ring-svg" viewBox="0 0 220 220" aria-hidden="true">
           <defs>
             <linearGradient id="preloaderGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#f3d280" />
-              <stop offset="50%" stop-color="#d4a237" />
-              <stop offset="100%" stop-color="#fff0c2" />
+              <stop offset="0%" stop-color="#8b5e08" />
+              <stop offset="45%" stop-color="#d4a237" />
+              <stop offset="78%" stop-color="#f2c968" />
+              <stop offset="100%" stop-color="#9e6d0e" />
             </linearGradient>
           </defs>
           <circle class="preloader__ring-track" cx="110" cy="110" r="100" />
@@ -94,14 +96,30 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#overview" class="nav-link">Overview</a>
-        <a href="#products" class="nav-link">Products</a>
-        <a href="#standards" class="nav-link">Grades &amp; Standards</a>
-        <a href="#engineering" class="nav-link">Engineering</a>
-        <a href="#contact" class="nav-link">Contact</a>
+        <a href="index.html" class="nav-link is-active">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="quality.html" class="nav-link">Quality</a>
+        <a href="industries.html" class="nav-link">Industries</a>
+        <a href="contact.html" class="nav-link">Contact</a>
       </nav>
 
       <div class="navbar__actions">
+        <div class="theme-toggle" role="group" aria-label="Color theme">
+          <button type="button" class="theme-toggle__btn" data-theme-set="light" aria-pressed="false" title="Switch to Light Theme">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+            <span>Light</span>
+          </button>
+          <button type="button" class="theme-toggle__btn is-active" data-theme-set="dark" aria-pressed="true" title="Switch to Dark Theme">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span>Dark</span>
+          </button>
+        </div>
         <a href="tel:+919033868727" class="nav-phone" title="Call Neel Mistry">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
@@ -145,14 +163,30 @@
       </div>
 
       <nav class="mobile-drawer__nav" aria-label="Mobile Navigation">
-        <a href="#overview" class="mobile-nav-link"><span>01</span> Overview</a>
-        <a href="#products" class="mobile-nav-link"><span>02</span> Product Divisions</a>
-        <a href="#standards" class="mobile-nav-link"><span>03</span> Grades &amp; Standards</a>
-        <a href="#engineering" class="mobile-nav-link"><span>04</span> Engineering &amp; QA</a>
-        <a href="#contact" class="mobile-nav-link"><span>05</span> Direct Inquiry</a>
+        <a href="index.html" class="mobile-nav-link"><span>01</span> Home</a>
+        <a href="about.html" class="mobile-nav-link"><span>02</span> About Us</a>
+        <a href="products.html" class="mobile-nav-link"><span>03</span> Product Catalog</a>
+        <a href="quality.html" class="mobile-nav-link"><span>04</span> Quality &amp; Standards</a>
+        <a href="industries.html" class="mobile-nav-link"><span>05</span> Industries Served</a>
+        <a href="contact.html" class="mobile-nav-link"><span>06</span> Contact &amp; RFQ</a>
       </nav>
 
       <div class="mobile-drawer__footer">
+        <div class="theme-toggle theme-toggle--drawer" role="group" aria-label="Color theme">
+          <button type="button" class="theme-toggle__btn" data-theme-set="light" aria-pressed="false">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+            <span>Light</span>
+          </button>
+          <button type="button" class="theme-toggle__btn is-active" data-theme-set="dark" aria-pressed="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span>Dark</span>
+          </button>
+        </div>
         <p class="mono-label">DIRECT CONTACT · NEEL MISTRY</p>
         <a href="tel:+919033868727" class="mobile-contact-pill">+91 90338 68727</a>
         <a href="mailto:morzen.industries@gmail.com" class="mobile-contact-pill">morzen.industries@gmail.com</a>
@@ -890,20 +924,21 @@
       <div class="footer__col">
         <h4>Product Divisions</h4>
         <ul>
-          <li><a href="#card-fasteners">Fasteners (Hex Bolts, Nuts, Studs)</a></li>
-          <li><a href="#card-fittings">Hydraulic &amp; SS Fittings</a></li>
-          <li><a href="#card-connectors">Connectors &amp; Quick Couplings</a></li>
-          <li><a href="#card-frp">FRP Cable Trays &amp; Profiles</a></li>
+          <li><a href="products.html#fasteners">Fasteners (Hex Bolts, Nuts, Studs)</a></li>
+          <li><a href="products.html#fittings">Hydraulic &amp; SS Fittings</a></li>
+          <li><a href="products.html#connectors">Connectors &amp; Quick Couplings</a></li>
+          <li><a href="products.html#frp">FRP Cable Trays &amp; Profiles</a></li>
         </ul>
       </div>
 
       <div class="footer__col">
-        <h4>Grades &amp; Standards</h4>
+        <h4>Explore Morzen</h4>
         <ul>
-          <li><a href="#standards">SS 304 / SS 316 / SS 316L</a></li>
-          <li><a href="#standards">High-Tensile 8.8 · 10.9 · 12.9</a></li>
-          <li><a href="#standards">Duplex &amp; Alloy Steel</a></li>
-          <li><a href="#standards">DIN · ISO · ASTM · BS</a></li>
+          <li><a href="index.html">Home Showcase</a></li>
+          <li><a href="about.html">About Us &amp; Profile</a></li>
+          <li><a href="quality.html">Quality &amp; Standards</a></li>
+          <li><a href="industries.html">Industries Served</a></li>
+          <li><a href="contact.html">Contact &amp; RFQ Desk</a></li>
         </ul>
       </div>
 

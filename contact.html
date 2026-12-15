@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; RFQ Desk | Morzen Industries</title>
+  <meta name="description" content="Contact Morzen Industries (Director: Neel Mistry) in Alkapuri, Vadodara. Submit an industrial RFQ via Email or WhatsApp for Fasteners, Fittings, Connectors &amp; FRP Trays." />
+  <link rel="icon" type="image/png" href="gallery/logo-mark.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+  <link rel="stylesheet" href="styles.css" />
+  <script>try{var t=localStorage.getItem('morzen-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast__dot"></span>
+    <span class="toast__text" id="toastText">Copied to clipboard</span>
+  </div>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="brand-lockup" aria-label="Morzen Industries Home">
+        <span class="brand-lockup__emblem">
+          <img src="gallery/logo-mark.png" alt="Morzen Industries Emblem" width="44" height="49" />
+        </span>
+        <span class="brand-lockup__text">
+          <span class="brand-lockup__name">MORZEN</span>
+          <span class="brand-lockup__sub">INDUSTRIES</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="quality.html" class="nav-link">Quality</a>
+        <a href="industries.html" class="nav-link">Industries</a>
+        <a href="contact.html" class="nav-link is-active">Contact</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <div class="theme-toggle" role="group" aria-label="Color theme">
+          <button type="button" class="theme-toggle__btn" data-theme-set="light" aria-pressed="false" title="Switch to Light Theme">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+            <span>Light</span>
+          </button>
+          <button type="button" class="theme-toggle__btn is-active" data-theme-set="dark" aria-pressed="true" title="Switch to Dark Theme">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span>Dark</span>
+          </button>
+        </div>
+        <a href="tel:+919033868727" class="nav-phone" title="Call Neel Mistry">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>+91 90338 68727</span>
+        </a>
+        <a href="#rfq" class="btn btn--gold btn--sm magnetic">
+          <span>Request Quote</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer__backdrop" id="drawerBackdrop"></div>
+    <div class="mobile-drawer__panel">
+      <div class="mobile-drawer__top">
+        <div class="brand-lockup">
+          <span class="brand-lockup__emblem">
+            <img src="gallery/logo-mark.png" alt="Morzen Industries Emblem" width="38" height="42" />
+          </span>
+          <span class="brand-lockup__text">
+            <span class="brand-lockup__name">MORZEN</span>
+            <span class="brand-lockup__sub">INDUSTRIES</span>
+          </span>
+        </div>
+        <button class="drawer-close" id="drawerCloseBtn" type="button" aria-label="Close navigation menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mobile-drawer__nav" aria-label="Mobile Navigation">
+        <a href="index.html" class="mobile-nav-link"><span>01</span> Home</a>
+        <a href="about.html" class="mobile-nav-link"><span>02</span> About Us</a>
+        <a href="products.html" class="mobile-nav-link"><span>03</span> Product Catalog</a>
+        <a href="quality.html" class="mobile-nav-link"><span>04</span> Quality &amp; Standards</a>
+        <a href="industries.html" class="mobile-nav-link"><span>05</span> Industries Served</a>
+        <a href="contact.html" class="mobile-nav-link"><span>06</span> Contact &amp; RFQ</a>
+      </nav>
+
+      <div class="mobile-drawer__footer">
+        <div class="theme-toggle theme-toggle--drawer" role="group" aria-label="Color theme">
+          <button type="button" class="theme-toggle__btn" data-theme-set="light" aria-pressed="false">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+            <span>Light</span>
+          </button>
+          <button type="button" class="theme-toggle__btn is-active" data-theme-set="dark" aria-pressed="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span>Dark</span>
+          </button>
+        </div>
+        <p class="mono-label">DIRECT CONTACT · NEEL MISTRY</p>
+        <a href="tel:+919033868727" class="mobile-contact-pill">+91 90338 68727</a>
+        <a href="mailto:morzen.industries@gmail.com" class="mobile-contact-pill">morzen.industries@gmail.com</a>
+        <p class="mobile-drawer__addr">306 Opal Square, Alkapuri, Vadodara – 390007</p>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ===================== PAGE HERO ===================== -->
+    <section class="page-hero">
+      <div class="page-hero__bg" aria-hidden="true">
+        <img src="gallery/fittings-hero.jpg" alt="" />
+      </div>
+      <div class="page-hero__grid" aria-hidden="true"></div>
+      <div class="container page-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span>Contact &amp; RFQ Desk</span>
+        </nav>
+
+        <div class="hero__top-meta">
+          <span class="pill-badge">
+            <span class="pulse-dot"></span>
+            DIRECT QUOTATION DESK · ALKAPURI, VADODARA
+          </span>
+          <span class="mono-tag">EMAIL · WHATSAPP · PHONE</span>
+        </div>
+
+        <h1 class="page-hero__title">
+          Direct Engineering Desk &amp; <span class="hero__title-line--gold">RFQ Submission.</span>
+        </h1>
+
+        <p class="page-hero__lead">
+          Connect directly with Founder &amp; Director Neel Mistry for technical quotations, custom fabrication pricing, and industrial dispatch schedules across India.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT & INTERACTIVE RFQ DESK ===================== -->
+    <section class="section section--obsidian" id="rfq">
+      <div class="container contact-grid">
+        <div class="contact-info reveal-up">
+          <div class="section-eyebrow section-eyebrow--light">
+            <span class="eyebrow-line"></span>
+            <span>01 · CORPORATE CREDENTIALS</span>
+          </div>
+          <h2 class="section-heading section-heading--light">
+            Speak Directly with Morzen Industries.
+          </h2>
+          <p class="contact-lead">
+            Share your Bill of Materials (BOM), DIN/ISO/ASTM/BS standards, or custom drawings for prompt pricing and availability.
+          </p>
+
+          <div class="director-card">
+            <div class="director-card__header">
+              <div class="director-card__avatar" aria-hidden="true">NM</div>
+              <div>
+                <span class="mono-label">COMPANY CONTACT PERSON</span>
+                <h3>Neel Mistry</h3>
+                <p>Founder &amp; Director · Morzen Industries</p>
+              </div>
+            </div>
+
+            <div class="contact-list">
+              <div class="contact-item">
+                <span class="contact-item__label">PHONE / WHATSAPP</span>
+                <div class="contact-item__value-row">
+                  <a href="tel:+919033868727" class="contact-link">+91 90338 68727</a>
+                  <button type="button" class="copy-icon-btn" data-copy="+91 90338 68727" aria-label="Copy phone number">Copy</button>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <span class="contact-item__label">OFFICIAL EMAIL</span>
+                <div class="contact-item__value-row">
+                  <a href="mailto:morzen.industries@gmail.com" class="contact-link">morzen.industries@gmail.com</a>
+                  <button type="button" class="copy-icon-btn" data-copy="morzen.industries@gmail.com" aria-label="Copy email address">Copy</button>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <span class="contact-item__label">OFFICE ADDRESS</span>
+                <div class="contact-item__value-row">
+                  <p class="contact-text">306 Opal Square, Alkapuri, Vadodara – 390007, Gujarat, India</p>
+                  <button type="button" class="copy-icon-btn" data-copy="306 Opal Square, Alkapuri, Vadodara - 390007, Gujarat, India" aria-label="Copy office address">Copy</button>
+                </div>
+              </div>
+
+              <div class="contact-item-split">
+                <div class="contact-item">
+                  <span class="contact-item__label">GST NUMBER</span>
+                  <div class="contact-item__value-row">
+                    <span class="mono-val">24AKCPM5200E1ZU</span>
+                    <button type="button" class="copy-icon-btn" data-copy="24AKCPM5200E1ZU" aria-label="Copy GST number">Copy</button>
+                  </div>
+                </div>
+                <div class="contact-item">
+                  <span class="contact-item__label">WEBSITE</span>
+                  <a href="http://www.morzenindustries.com" target="_blank" rel="noopener noreferrer" class="contact-link">www.morzenindustries.com</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rfq-panel reveal-up">
+          <div class="rfq-panel__head">
+            <h3>Build Your Specification Inquiry</h3>
+            <p>Select product categories below to auto-format your technical RFQ for Email or WhatsApp.</p>
+          </div>
+
+          <form id="rfqForm" class="rfq-form" novalidate>
+            <div class="form-group">
+              <label class="form-label">Select Product Categories</label>
+              <div class="rfq-chips" id="rfqChips">
+                <label class="rfq-chip">
+                  <input type="checkbox" name="category" value="Fasteners" checked />
+                  <span>Fasteners</span>
+                </label>
+                <label class="rfq-chip">
+                  <input type="checkbox" name="category" value="Fittings" />
+                  <span>Fittings</span>
+                </label>
+                <label class="rfq-chip">
+                  <input type="checkbox" name="category" value="Connectors" />
+                  <span>Connectors</span>
+                </label>
+                <label class="rfq-chip">
+                  <input type="checkbox" name="category" value="FRP Cable Trays & Profiles" />
+                  <span>FRP Cable Trays</span>
+                </label>
+                <label class="rfq-chip">
+                  <input type="checkbox" name="category" value="Custom Fabrication" />
+                  <span>Custom Fabrication</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="rfqName" class="form-label">Your Name *</label>
+                <input type="text" id="rfqName" class="form-input" placeholder="e.g. Rajesh Patel" required />
+              </div>
+              <div class="form-group">
+                <label for="rfqCompany" class="form-label">Company Name</label>
+                <input type="text" id="rfqCompany" class="form-input" placeholder="e.g. Apex Engineering Pvt. Ltd." />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="rfqContact" class="form-label">Phone or Email *</label>
+                <input type="text" id="rfqContact" class="form-input" placeholder="+91 ... or name@company.com" required />
+              </div>
+              <div class="form-group">
+                <label for="rfqGrade" class="form-label">Grade / Standard</label>
+                <select id="rfqGrade" class="form-input">
+                  <option value="SS 304 / SS 316 / SS 316L">SS 304 / SS 316 / SS 316L</option>
+                  <option value="High-Tensile (8.8, 10.9, 12.9)">High-Tensile (8.8, 10.9, 12.9)</option>
+                  <option value="Duplex Steel / Alloy Steel">Duplex Steel / Alloy Steel</option>
+                  <option value="DIN / ISO / ASTM / BS Standard">DIN / ISO / ASTM / BS Standard</option>
+                  <option value="FRP Fiberglass Reinforced Plastic">FRP Fiberglass Reinforced Plastic</option>
+                  <option value="Custom Fabrication / Drawing">Custom Fabrication / Drawing</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="rfqSpecs" class="form-label">Sizes, Quantities &amp; Technical Notes</label>
+              <textarea id="rfqSpecs" class="form-input form-textarea" rows="4" placeholder="e.g. M16x60 SS 316 Hex Bolts (500 nos), 1/2&quot; Quick-Disconnect Hydraulic Couplings, or 300mm FRP Ladder Cable Tray..."></textarea>
+            </div>
+
+            <div class="rfq-actions">
+              <button type="submit" class="btn btn--gold btn--lg magnetic" id="sendEmailBtn">
+                <span>Send Inquiry via Email</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+              </button>
+              <button type="button" class="btn btn--glass btn--lg" id="sendWhatsappBtn">
+                <span>Send via WhatsApp</span>
+              </button>
+            </div>
+
+            <div class="rfq-confirmation" id="rfqConfirmation" hidden>
+              <strong>Inquiry Formatted!</strong>
+              <p id="rfqConfirmationMsg"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== QUOTATION WORKFLOW (IVORY) ===================== -->
+    <section class="section section--ivory">
+      <div class="container">
+        <div class="section-eyebrow reveal-up">
+          <span class="eyebrow-line"></span>
+          <span>02 · QUOTATION TO DISPATCH</span>
+        </div>
+        <h2 class="section-heading section-heading--dark reveal-up">
+          How Your RFQ Is Processed
+        </h2>
+
+        <div class="process-grid process-grid--3">
+          <article class="process-step reveal-up">
+            <span class="process-step__num">STEP // 01</span>
+            <h3>Specification Intake</h3>
+            <p>Submit part dimensions, DIN/ISO/ASTM/BS standards, material grades, and quantities via Email, WhatsApp, or direct call.</p>
+          </article>
+
+          <article class="process-step reveal-up">
+            <span class="process-step__num">STEP // 02</span>
+            <h3>Technical Review &amp; Offer</h3>
+            <p>Director Neel Mistry reviews grade compatibility, custom fabrication lead times, and prepares a clear commercial quotation.</p>
+          </article>
+
+          <article class="process-step reveal-up">
+            <span class="process-step__num">STEP // 03</span>
+            <h3>Inspection &amp; Dispatch</h3>
+            <p>Approved components undergo dimensional and grade verification before secure kitting and dispatch from Vadodara.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container footer__top">
+      <div class="footer__brand">
+        <div class="footer__logo-card">
+          <img src="gallery/logo.png" alt="Morzen Industries" width="150" />
+        </div>
+        <p class="footer__tagline">Stronger Connections | Higher Performance</p>
+        <p class="footer__summary">
+          Industrial Products &amp; Engineering Solutions — Fasteners, Hydraulic &amp; SS Fittings, High-Pressure Connectors, and FRP Cable Trays.
+        </p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Product Divisions</h4>
+        <ul>
+          <li><a href="products.html#fasteners">Fasteners (Hex Bolts, Nuts, Studs)</a></li>
+          <li><a href="products.html#fittings">Hydraulic &amp; SS Fittings</a></li>
+          <li><a href="products.html#connectors">Connectors &amp; Quick Couplings</a></li>
+          <li><a href="products.html#frp">FRP Cable Trays &amp; Profiles</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Explore Morzen</h4>
+        <ul>
+          <li><a href="index.html">Home Showcase</a></li>
+          <li><a href="about.html">About Us &amp; Profile</a></li>
+          <li><a href="quality.html">Quality &amp; Standards</a></li>
+          <li><a href="industries.html">Industries Served</a></li>
+          <li><a href="contact.html">Contact &amp; RFQ Desk</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Corporate Office</h4>
+        <ul class="footer__contact-list">
+          <li><strong>Director:</strong> Neel Mistry</li>
+          <li><strong>Address:</strong> 306 Opal Square, Alkapuri, Vadodara – 390007</li>
+          <li><strong>Phone:</strong> <a href="tel:+919033868727">+91 90338 68727</a></li>
+          <li><strong>Email:</strong> <a href="mailto:morzen.industries@gmail.com">morzen.industries@gmail.com</a></li>
+          <li><strong>GSTIN:</strong> <code>24AKCPM5200E1ZU</code></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>&copy; <span id="yearNow"></span> Morzen Industries. All Rights Reserved.</p>
+      <p class="footer__domain">www.morzenindustries.com · Stronger Connections | Higher Performance</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

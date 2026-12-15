@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quality Assurance, Grades &amp; Standards | Morzen Industries</title>
+  <meta name="description" content="Explore Morzen Industries' material grades (SS 304, 316, 316L, High-Tensile 8.8-12.9, Duplex, Alloy Steel, FRP) and DIN, ISO, ASTM, BS inspection standards." />
+  <link rel="icon" type="image/png" href="gallery/logo-mark.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+  <link rel="stylesheet" href="styles.css" />
+  <script>try{var t=localStorage.getItem('morzen-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast__dot"></span>
+    <span class="toast__text" id="toastText">Copied to clipboard</span>
+  </div>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="brand-lockup" aria-label="Morzen Industries Home">
+        <span class="brand-lockup__emblem">
+          <img src="gallery/logo-mark.png" alt="Morzen Industries Emblem" width="44" height="49" />
+        </span>
+        <span class="brand-lockup__text">
+          <span class="brand-lockup__name">MORZEN</span>
+          <span class="brand-lockup__sub">INDUSTRIES</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="quality.html" class="nav-link is-active">Quality</a>
+        <a href="industries.html" class="nav-link">Industries</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <div class="theme-toggle" role="group" aria-label="Color theme">
+          <button type="button" class="theme-toggle__btn" data-theme-set="light" aria-pressed="false" title="Switch to Light Theme">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+            <span>Light</span>
+          </button>
+          <button type="button" class="theme-toggle__btn is-active" data-theme-set="dark" aria-pressed="true" title="Switch to Dark Theme">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span>Dark</span>
+          </button>
+        </div>
+        <a href="tel:+919033868727" class="nav-phone" title="Call Neel Mistry">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>+91 90338 68727</span>
+        </a>
+        <a href="contact.html#rfq" class="btn btn--gold btn--sm magnetic">
+          <span>Request Quote</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer__backdrop" id="drawerBackdrop"></div>
+    <div class="mobile-drawer__panel">
+      <div class="mobile-drawer__top">
+        <div class="brand-lockup">
+          <span class="brand-lockup__emblem">
+            <img src="gallery/logo-mark.png" alt="Morzen Industries Emblem" width="38" height="42" />
+          </span>
+          <span class="brand-lockup__text">
+            <span class="brand-lockup__name">MORZEN</span>
+            <span class="brand-lockup__sub">INDUSTRIES</span>
+          </span>
+        </div>
+        <button class="drawer-close" id="drawerCloseBtn" type="button" aria-label="Close navigation menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mobile-drawer__nav" aria-label="Mobile Navigation">
+        <a href="index.html" class="mobile-nav-link"><span>01</span> Home</a>
+        <a href="about.html" class="mobile-nav-link"><span>02</span> About Us</a>
+        <a href="products.html" class="mobile-nav-link"><span>03</span> Product Catalog</a>
+        <a href="quality.html" class="mobile-nav-link"><span>04</span> Quality &amp; Standards</a>
+        <a href="industries.html" class="mobile-nav-link"><span>05</span> Industries Served</a>
+        <a href="contact.html" class="mobile-nav-link"><span>06</span> Contact &amp; RFQ</a>
+      </nav>
+
+      <div class="mobile-drawer__footer">
+        <div class="theme-toggle theme-toggle--drawer" role="group" aria-label="Color theme">
+          <button type="button" class="theme-toggle__btn" data-theme-set="light" aria-pressed="false">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+            <span>Light</span>
+          </button>
+          <button type="button" class="theme-toggle__btn is-active" data-theme-set="dark" aria-pressed="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span>Dark</span>
+          </button>
+        </div>
+        <p class="mono-label">DIRECT CONTACT · NEEL MISTRY</p>
+        <a href="tel:+919033868727" class="mobile-contact-pill">+91 90338 68727</a>
+        <a href="mailto:morzen.industries@gmail.com" class="mobile-contact-pill">morzen.industries@gmail.com</a>
+        <p class="mobile-drawer__addr">306 Opal Square, Alkapuri, Vadodara – 390007</p>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ===================== PAGE HERO ===================== -->
+    <section class="page-hero">
+      <div class="page-hero__bg" aria-hidden="true">
+        <img src="gallery/engineering-precision.jpg" alt="" />
+      </div>
+      <div class="page-hero__grid" aria-hidden="true"></div>
+      <div class="container page-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span>Quality &amp; Standards</span>
+        </nav>
+
+        <div class="hero__top-meta">
+          <span class="pill-badge">
+            <span class="pulse-dot"></span>
+            METALLURGY · METROLOGY · COMPLIANCE
+          </span>
+          <span class="mono-tag">DIN · ISO · ASTM · BS</span>
+        </div>
+
+        <h1 class="page-hero__title">
+          Built for Zero Failure Where <span class="hero__title-line--gold">Pressure &amp; Load Converge.</span>
+        </h1>
+
+        <p class="page-hero__lead">
+          Explore our interactive material grade inspector, dimensional verification protocol, and international engineering standards across fasteners, hydraulic fittings, connectors, and FRP systems.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== INTERACTIVE METALLURGY MATRIX ===================== -->
+    <section class="section section--slate" id="standards">
+      <div class="container">
+        <div class="standards-layout">
+          <div class="standards-left reveal-up">
+            <div class="section-eyebrow section-eyebrow--light">
+              <span class="eyebrow-line"></span>
+              <span>01 · METALLURGY &amp; STANDARDS MATRIX</span>
+            </div>
+            <h2 class="section-heading section-heading--light">
+              Inspect Grade Performance Profiles.
+            </h2>
+            <p class="standards-lead">
+              Select a grade or composite below to compare corrosion defense, tensile capacity, extreme environment durability, and typical Morzen component applications.
+            </p>
+
+            <div class="grade-selector" id="gradeSelector" role="tablist" aria-label="Material Grade Selector">
+              <button type="button" class="grade-pill is-active" data-grade="ss304">SS 304</button>
+              <button type="button" class="grade-pill" data-grade="ss316">SS 316</button>
+              <button type="button" class="grade-pill" data-grade="ss316l">SS 316L</button>
+              <button type="button" class="grade-pill" data-grade="ht">High-Tensile (8.8 / 10.9 / 12.9)</button>
+              <button type="button" class="grade-pill" data-grade="duplex">Duplex Steel</button>
+              <button type="button" class="grade-pill" data-grade="alloy">Alloy Steel</button>
+              <button type="button" class="grade-pill" data-grade="frp">FRP Composite</button>
+            </div>
+
+            <div class="standards-badges">
+              <span class="std-badge">DIN</span>
+              <span class="std-badge">ISO</span>
+              <span class="std-badge">ASTM</span>
+              <span class="std-badge">BS</span>
+              <span class="std-badge std-badge--gold">CUSTOM FABRICATION</span>
+            </div>
+          </div>
+
+          <div class="standards-right reveal-up">
+            <div class="grade-inspector" id="gradeInspector">
+              <div class="grade-inspector__head">
+                <div>
+                  <span class="mono-label" id="gradeCode">AUSTENITIC STAINLESS · GRADE 304</span>
+                  <h3 id="gradeTitle">SS 304 — All-Purpose Corrosion Resistance</h3>
+                </div>
+                <span class="grade-inspector__tag" id="gradeStandard">DIN / ISO / ASTM</span>
+              </div>
+
+              <p class="grade-inspector__desc" id="gradeDesc">
+                18-8 chromium-nickel austenitic stainless steel delivering clean oxidation resistance, weldability, and dependable mechanical strength across general industrial assemblies, Hex Bolts, Nuts, Washers, and Struts.
+              </p>
+
+              <div class="meter-list">
+                <div class="meter-item">
+                  <div class="meter-item__label">
+                    <span>Corrosion &amp; Oxidation Resistance</span>
+                    <strong id="mCorrVal">84%</strong>
+                  </div>
+                  <div class="meter-track"><div class="meter-fill" id="mCorrBar" style="width: 84%"></div></div>
+                </div>
+                <div class="meter-item">
+                  <div class="meter-item__label">
+                    <span>Mechanical / Tensile Load Capacity</span>
+                    <strong id="mTensVal">76%</strong>
+                  </div>
+                  <div class="meter-track"><div class="meter-fill" id="mTensBar" style="width: 76%"></div></div>
+                </div>
+                <div class="meter-item">
+                  <div class="meter-item__label">
+                    <span>Extreme Environment Durability</span>
+                    <strong id="mEnvVal">80%</strong>
+                  </div>
+                  <div class="meter-track"><div class="meter-fill" id="mEnvBar" style="width: 80%"></div></div>
+                </div>
+              </div>
+
+              <div class="grade-inspector__foot">
+                <div>
+                  <span class="mono-label">BEST SUITED FOR</span>
+                  <p class="grade-fit" id="gradeFit">Hex Bolts, Nuts, Allen Cap Screws, Washers, Studs &amp; General Process Piping</p>
+                </div>
+                <a href="contact.html?item=SS%20304%20Grade%20Components#rfq" class="btn btn--gold btn--sm" id="gradeRfqBtn" data-rfq-trigger="SS 304 Grade Components">
+                  Inquire Grade ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4-STAGE QUALITY PROTOCOL (IVORY) ===================== -->
+    <section class="section section--ivory">
+      <div class="container">
+        <div class="engineering-grid">
+          <div class="engineering-visual reveal-up">
+            <div class="blueprint-frame">
+              <img src="gallery/engineering-precision.jpg" alt="Precision micrometer metrology inspection of stainless steel fasteners and hydraulic couplings" loading="lazy" />
+              <div class="blueprint-scan" aria-hidden="true"></div>
+              <div class="callout-chip callout-chip--1">
+                <span class="pulse-dot"></span>
+                <span>Micrometer Tolerance Verification</span>
+              </div>
+              <div class="callout-chip callout-chip--2">
+                <span class="pulse-dot"></span>
+                <span>Leak-Proof Pressure Sealing</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="engineering-copy reveal-up">
+            <div class="section-eyebrow">
+              <span class="eyebrow-line"></span>
+              <span>02 · VERIFICATION PROTOCOL</span>
+            </div>
+            <h2 class="section-heading section-heading--dark">
+              Four-Stage Inspection Before Dispatch.
+            </h2>
+            <p class="overview-lead">
+              Every batch supplied by Morzen Industries is checked for dimensional accuracy, thread pitch engagement, surface finish, and material alignment prior to project dispatch.
+            </p>
+
+            <ul class="precision-list">
+              <li>
+                <span class="precision-list__num">01</span>
+                <div>
+                  <strong>Grade &amp; Material Alignment</strong>
+                  <p>Verification of stainless (304/316/316L), high-tensile (8.8/10.9/12.9), duplex, alloy, and pultruded FRP specifications against your PO.</p>
+                </div>
+              </li>
+              <li>
+                <span class="precision-list__num">02</span>
+                <div>
+                  <strong>Dimensional &amp; Thread Metrology</strong>
+                  <p>Pitch, shank length, head geometry, and CNC adapter cone checks across DIN, ISO, ASTM, BS, BSP, NPT, and JIC profiles.</p>
+                </div>
+              </li>
+              <li>
+                <span class="precision-list__num">03</span>
+                <div>
+                  <strong>Sealing &amp; Structural Readiness</strong>
+                  <p>Visual and mechanical check of quick-disconnect ball locks, crimp ferrules, and fire-retardant FRP tray rigidity.</p>
+                </div>
+              </li>
+              <li>
+                <span class="precision-list__num">04</span>
+                <div>
+                  <strong>Protective Kitting &amp; Labeling</strong>
+                  <p>Grade-separated packaging and clear part tagging so site engineers can install directly without sorting delays.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- International Standards Reference Table -->
+        <div style="margin-top: 52px;" class="reveal-up">
+          <div class="section-eyebrow">
+            <span class="eyebrow-line"></span>
+            <span>03 · GLOBAL STANDARDS COVERAGE</span>
+          </div>
+          <h2 class="section-heading section-heading--dark" style="margin-bottom: 22px;">
+            Standards Reference Matrix
+          </h2>
+
+          <div class="spec-table-wrap spec-table-wrap--light">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Standard System</th>
+                  <th>Origin / Scope</th>
+                  <th>Covered Morzen Components</th>
+                  <th>Typical Grades</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>DIN</strong></td>
+                  <td>Deutsches Institut für Normung (Metric Industrial)</td>
+                  <td>DIN 931/933 Hex Bolts, DIN 912 Socket Caps, DIN 934 Nuts, DIN 125/127 Washers, DIN 2353 Fittings</td>
+                  <td>SS 304, SS 316, HT 8.8 / 10.9 / 12.9</td>
+                </tr>
+                <tr>
+                  <td><strong>ISO</strong></td>
+                  <td>International Organization for Standardization</td>
+                  <td>ISO 4014/4017 Bolts, ISO 4762 Allen Screws, ISO 4032 Nuts, ISO 898-1 Property Classes</td>
+                  <td>SS 304, SS 316L, HT 8.8 / 10.9 / 12.9</td>
+                </tr>
+                <tr>
+                  <td><strong>ASTM</strong></td>
+                  <td>American Society for Testing and Materials</td>
+                  <td>ASTM A193 B7/B8/B8M Studs, A194 Heavy Hex Nuts, A182 Duplex Flanges &amp; Fittings</td>
+                  <td>Alloy Steel, Duplex, SS 304 / 316 / 316L</td>
+                </tr>
+                <tr>
+                  <td><strong>BS / Fluid Power</strong></td>
+                  <td>British Standards &amp; Hydraulic Threading</td>
+                  <td>BS Bolts &amp; Studs, BSP / NPT / JIC 37° Hydraulic Adapters, Quick-Disconnect Couplings</td>
+                  <td>SS 316, Carbon Steel, Alloy Steel</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CTA ===================== -->
+    <section class="section section--obsidian">
+      <div class="container">
+        <div class="cta-banner reveal-up">
+          <div>
+            <span class="mono-label">TECHNICAL SPECIFICATION SUPPORT</span>
+            <h3>Need Help Selecting the Right Grade for Your Environment?</h3>
+            <p>Speak directly with Neel Mistry to match pressure ratings, chemical exposure, and mechanical load to the ideal Morzen grade.</p>
+          </div>
+          <div class="cta-banner__actions">
+            <a href="contact.html#rfq" class="btn btn--gold btn--lg magnetic">Request Technical Quote ↗</a>
+            <a href="products.html" class="btn btn--glass btn--lg">Explore Product Catalog</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container footer__top">
+      <div class="footer__brand">
+        <div class="footer__logo-card">
+          <img src="gallery/logo.png" alt="Morzen Industries" width="150" />
+        </div>
+        <p class="footer__tagline">Stronger Connections | Higher Performance</p>
+        <p class="footer__summary">
+          Industrial Products &amp; Engineering Solutions — Fasteners, Hydraulic &amp; SS Fittings, High-Pressure Connectors, and FRP Cable Trays.
+        </p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Product Divisions</h4>
+        <ul>
+          <li><a href="products.html#fasteners">Fasteners (Hex Bolts, Nuts, Studs)</a></li>
+          <li><a href="products.html#fittings">Hydraulic &amp; SS Fittings</a></li>
+          <li><a href="products.html#connectors">Connectors &amp; Quick Couplings</a></li>
+          <li><a href="products.html#frp">FRP Cable Trays &amp; Profiles</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Explore Morzen</h4>
+        <ul>
+          <li><a href="index.html">Home Showcase</a></li>
+          <li><a href="about.html">About Us &amp; Profile</a></li>
+          <li><a href="quality.html">Quality &amp; Standards</a></li>
+          <li><a href="industries.html">Industries Served</a></li>
+          <li><a href="contact.html">Contact &amp; RFQ Desk</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Corporate Office</h4>
+        <ul class="footer__contact-list">
+          <li><strong>Director:</strong> Neel Mistry</li>
+          <li><strong>Address:</strong> 306 Opal Square, Alkapuri, Vadodara – 390007</li>
+          <li><strong>Phone:</strong> <a href="tel:+919033868727">+91 90338 68727</a></li>
+          <li><strong>Email:</strong> <a href="mailto:morzen.industries@gmail.com">morzen.industries@gmail.com</a></li>
+          <li><strong>GSTIN:</strong> <code>24AKCPM5200E1ZU</code></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>&copy; <span id="yearNow"></span> Morzen Industries. All Rights Reserved.</p>
+      <p class="footer__domain">www.morzenindustries.com · Stronger Connections | Higher Performance</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

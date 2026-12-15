@@ -106,7 +106,11 @@ document.documentElement.classList.remove("no-js");
             const y = cy + Math.sin(a) * r * 0.78;
             ctx.beginPath();
             ctx.arc(x, y, p.size, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(239, 196, 99, ${(p.alpha * (0.35 + prog * 0.65)).toFixed(2)})`;
+            ctx.fillStyle = `rgba(176, 122, 16, ${(p.alpha * (0.38 + prog * 0.58)).toFixed(2)})`;
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(x - p.size * 0.2, y - p.size * 0.2, p.size * 0.45, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(242, 201, 104, ${(p.alpha * (0.45 + prog * 0.5)).toFixed(2)})`;
             ctx.fill();
           }
         }
@@ -139,6 +143,45 @@ document.documentElement.classList.remove("no-js");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2400);
   }
+
+  /* ------------------------------------------------------------------------
+     1b. Light / Dark Theme Switcher (persisted via localStorage)
+     ------------------------------------------------------------------------ */
+  const THEME_STORAGE_KEY = "morzen-theme";
+  const themeButtons = Array.from(document.querySelectorAll("[data-theme-set]"));
+
+  function applyTheme(theme, announce = false) {
+    const normalized = theme === "light" ? "light" : "dark";
+    document.documentElement.dataset.theme = normalized;
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, normalized);
+    } catch {
+      // Ignore storage failures in restricted contexts
+    }
+    themeButtons.forEach((btn) => {
+      const isMatch = btn.dataset.themeSet === normalized;
+      btn.classList.toggle("is-active", isMatch);
+      btn.setAttribute("aria-pressed", String(isMatch));
+    });
+    if (announce) {
+      showToast(normalized === "light" ? "Light theme enabled" : "Dark theme enabled");
+    }
+  }
+
+  let initialTheme = "dark";
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === "light" || saved === "dark") initialTheme = saved;
+  } catch {
+    // Default to dark
+  }
+  applyTheme(initialTheme, false);
+
+  themeButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyTheme(btn.dataset.themeSet || "dark", true);
+    });
+  });
 
   /* ------------------------------------------------------------------------
      2. Navbar Scroll State, Progress Bar & Active Section Highlight
@@ -198,7 +241,7 @@ document.documentElement.classList.remove("no-js");
       scrollProgressBar.style.width = `${pct.toFixed(2)}%`;
     }
 
-    // Active nav link tracking
+    // Active nav link tracking (only for same-page #hash links; preserve current-page state)
     let activeId = "";
     const triggerY = y + 140;
     for (const sec of sections) {
@@ -207,7 +250,9 @@ document.documentElement.classList.remove("no-js");
       }
     }
     navLinks.forEach((link) => {
-      const target = link.getAttribute("href")?.replace("#", "");
+      const href = link.getAttribute("href") || "";
+      if (!href.startsWith("#")) return;
+      const target = href.slice(1);
       link.classList.toggle("is-active", target === activeId);
     });
 
@@ -371,22 +416,39 @@ document.documentElement.classList.remove("no-js");
   }
 
   /* ------------------------------------------------------------------------
-     7. Product Filter Chips & Dock Jump
+     7. Product & Catalog Filter Chips, Search & Dock Jump
      ------------------------------------------------------------------------ */
   const filterChips = Array.from(document.querySelectorAll(".filter-chip"));
-  const productCards = Array.from(document.querySelectorAll(".product-card"));
+  const filterTargets = Array.from(document.querySelectorAll(".product-card, .division-block, .industry-card"));
+  const catalogSearchInput = document.getElementById("catalogSearchInput");
+  const catalogEmptyState = document.getElementById("catalogEmptyState");
+  let activeCatalogFilter = "all";
 
   function applyProductFilter(filter) {
-    filterChips.forEach((c) => c.classList.toggle("is-active", c.dataset.filter === filter));
-    productCards.forEach((card) => {
-      const match = filter === "all" || card.dataset.category === filter;
-      card.classList.toggle("is-hidden", !match);
+    activeCatalogFilter = filter || "all";
+    filterChips.forEach((c) => c.classList.toggle("is-active", c.dataset.filter === activeCatalogFilter));
+    const query = (catalogSearchInput?.value || "").trim().toLowerCase();
+    let visibleCount = 0;
+
+    filterTargets.forEach((item) => {
+      const cat = item.dataset.category || "";
+      const catMatch = activeCatalogFilter === "all" || cat.split(/\s+/).includes(activeCatalogFilter);
+      const textMatch = !query || item.textContent.toLowerCase().includes(query);
+      const show = catMatch && textMatch;
+      item.classList.toggle("is-hidden", !show);
+      if (show) visibleCount += 1;
     });
+
+    if (catalogEmptyState) {
+      catalogEmptyState.hidden = visibleCount > 0;
+    }
   }
 
   filterChips.forEach((chip) => {
     chip.addEventListener("click", () => applyProductFilter(chip.dataset.filter || "all"));
   });
+
+  catalogSearchInput?.addEventListener("input", () => applyProductFilter(activeCatalogFilter));
 
   document.querySelectorAll("[data-jump-category]").forEach((dockLink) => {
     dockLink.addEventListener("click", () => {
@@ -511,8 +573,13 @@ document.documentElement.classList.remove("no-js");
 
   specModalQuoteBtn?.addEventListener("click", () => {
     closeSpecModal();
-    preselectRfqCategory(activeModalCategory);
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+    const contactEl = document.getElementById("contact");
+    if (contactEl) {
+      preselectRfqCategory(activeModalCategory);
+      contactEl.scrollIntoView({ behavior: "smooth" });
+    } else {
+      window.location.href = `contact.html?category=${encodeURIComponent(activeModalCategory)}#rfq`;
+    }
   });
 
   /* ------------------------------------------------------------------------
@@ -628,7 +695,12 @@ document.documentElement.classList.remove("no-js");
       mEnvVal.textContent = `${g.env}%`;
       mEnvBar.style.width = `${g.env}%`;
       gradeFit.textContent = g.fit;
-      if (gradeRfqBtn) gradeRfqBtn.dataset.rfqTrigger = g.rfq;
+      if (gradeRfqBtn) {
+        gradeRfqBtn.dataset.rfqTrigger = g.rfq;
+        if (!document.getElementById("contact")) {
+          gradeRfqBtn.setAttribute("href", `contact.html?item=${encodeURIComponent(g.rfq)}#rfq`);
+        }
+      }
     });
   });
 
@@ -669,6 +741,33 @@ document.documentElement.classList.remove("no-js");
     });
     if (!matched && rfqSpecs && !rfqSpecs.value.includes(label)) {
       rfqSpecs.value = `Inquiry regarding: ${label}\n${rfqSpecs.value}`.trim();
+    }
+  }
+
+  // Support deep-link prefill via URL query params (?category=...&grade=...&item=...)
+  if (rfqForm && window.location.search) {
+    const params = new URLSearchParams(window.location.search);
+    const qCat = params.get("category");
+    const qGrade = params.get("grade");
+    const qItem = params.get("item");
+    if (qCat) {
+      const checkboxes = Array.from(document.querySelectorAll('#rfqChips input[type="checkbox"]'));
+      checkboxes.forEach((cb) => {
+        cb.checked = false;
+      });
+      qCat.split(",").forEach((part) => preselectRfqCategory(part.trim()));
+    }
+    if (qGrade) {
+      const gradeSelect = document.getElementById("rfqGrade");
+      if (gradeSelect) {
+        const matchOpt = Array.from(gradeSelect.options).find((opt) =>
+          opt.value.toLowerCase().includes(qGrade.toLowerCase())
+        );
+        if (matchOpt) gradeSelect.value = matchOpt.value;
+      }
+    }
+    if (qItem && rfqSpecs && !rfqSpecs.value.includes(qItem)) {
+      rfqSpecs.value = `Required Item / Standard: ${qItem}\n${rfqSpecs.value}`.trim();
     }
   }
 

@@ -17,10 +17,10 @@ function createSoftParticleTexture() {
   canvas.height = size;
   const ctx = canvas.getContext("2d");
   const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-  grad.addColorStop(0, "rgba(255, 236, 178, 1)");
-  grad.addColorStop(0.32, "rgba(218, 168, 62, 0.85)");
-  grad.addColorStop(0.7, "rgba(212, 162, 55, 0.22)");
-  grad.addColorStop(1, "rgba(212, 162, 55, 0)");
+  grad.addColorStop(0, "rgba(255, 234, 170, 1)");
+  grad.addColorStop(0.32, "rgba(196, 140, 24, 0.92)");
+  grad.addColorStop(0.68, "rgba(154, 102, 10, 0.35)");
+  grad.addColorStop(1, "rgba(154, 102, 10, 0)");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
   const tex = new THREE.CanvasTexture(canvas);
@@ -31,27 +31,27 @@ function createSoftParticleTexture() {
 function createStudioEnv(gl) {
   const pmrem = new THREE.PMREMGenerator(gl);
   const envScene = new THREE.Scene();
-  envScene.background = new THREE.Color(0x090a0d);
+  envScene.background = new THREE.Color(0xffffff);
 
   const warmPanel = new THREE.Mesh(
     new THREE.PlaneGeometry(10, 6),
-    new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffd77a).multiplyScalar(2.4), side: THREE.DoubleSide })
+    new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffe194).multiplyScalar(2.0), side: THREE.DoubleSide })
   );
   warmPanel.position.set(4.5, 3.2, 4.5);
   warmPanel.lookAt(0, 0, 0);
   envScene.add(warmPanel);
 
   const coolPanel = new THREE.Mesh(
-    new THREE.PlaneGeometry(8, 8),
-    new THREE.MeshBasicMaterial({ color: new THREE.Color(0x8aa0bc).multiplyScalar(1.3), side: THREE.DoubleSide })
+    new THREE.PlaneGeometry(9, 9),
+    new THREE.MeshBasicMaterial({ color: new THREE.Color(0xfaf7f0).multiplyScalar(1.4), side: THREE.DoubleSide })
   );
-  coolPanel.position.set(-5.0, -1.5, 4.0);
+  coolPanel.position.set(-5.0, 0.5, 4.2);
   coolPanel.lookAt(0, 0, 0);
   envScene.add(coolPanel);
 
   const rimPanel = new THREE.Mesh(
     new THREE.PlaneGeometry(12, 3),
-    new THREE.MeshBasicMaterial({ color: new THREE.Color(0xd4a237).multiplyScalar(2.0), side: THREE.DoubleSide })
+    new THREE.MeshBasicMaterial({ color: new THREE.Color(0xd4a237).multiplyScalar(1.8), side: THREE.DoubleSide })
   );
   rimPanel.position.set(0, 5.5, -3.5);
   rimPanel.lookAt(0, 0, 0);
@@ -164,12 +164,12 @@ function ConvergingParticles({ animState }) {
     ),
     React.createElement("pointsMaterial", {
       map: particleTexture,
-      size: 0.14,
+      size: 0.145,
       transparent: true,
-      opacity: 0.9,
+      opacity: 0.88,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
-      color: "#efc463"
+      blending: THREE.NormalBlending,
+      color: "#b88216"
     })
   );
 }
@@ -310,9 +310,9 @@ function HexEmblem({ animState }) {
   return React.createElement(
     React.Fragment,
     null,
-    React.createElement("ambientLight", { intensity: 0.38, color: "#cbd5e1" }),
-    React.createElement("directionalLight", { position: [3.5, 4.5, 4.5], intensity: 2.4, color: "#ffdf91" }),
-    React.createElement("directionalLight", { position: [-4.0, -2.0, 2.5], intensity: 1.1, color: "#7d92ad" }),
+    React.createElement("ambientLight", { intensity: 0.72, color: "#fffaf0" }),
+    React.createElement("directionalLight", { position: [3.5, 4.5, 4.5], intensity: 2.3, color: "#ffe199" }),
+    React.createElement("directionalLight", { position: [-4.0, -2.0, 2.5], intensity: 1.35, color: "#e2e8f0" }),
     React.createElement("pointLight", { ref: sweepLightRef, position: [-2.5, 1.5, 2.6], intensity: 5.5, distance: 10, color: "#ffe18c" }),
     React.createElement(
       "group",
