@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Morzen Industries | Stronger Connections | Higher Performance</title>
   <meta name="description" content="Morzen Industries — Industrial Products & Engineering Solutions in Vadodara. Precision Fasteners, Hydraulic Fittings, High-Pressure Connectors, and FRP Cable Trays & Profiles." />
-  <link rel="icon" type="image/png" href="gallery/logo-mark.png" />
+  <link rel="icon" type="image/png" href="gallery/image.png" />
 
   <!-- Typography: Syne / Barlow Condensed + Plus Jakarta Sans + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -38,7 +38,7 @@
 
     <div class="preloader__hud">
       <div class="preloader__ring-stage">
-        <svg class="preloader__ring-svg" viewBox="0 0 220 220" aria-hidden="true">
+        <svg class="preloader__ring-svg" viewBox="0 0 240 240" aria-hidden="true">
           <defs>
             <linearGradient id="preloaderGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#8b5e08" />
@@ -47,23 +47,24 @@
               <stop offset="100%" stop-color="#9e6d0e" />
             </linearGradient>
           </defs>
-          <circle class="preloader__ring-track" cx="110" cy="110" r="100" />
-          <circle class="preloader__ring-progress" id="preloaderRingProgress" cx="110" cy="110" r="100" />
+          <circle class="preloader__ring-ticks" cx="120" cy="120" r="112" />
+          <circle class="preloader__ring-track" cx="120" cy="120" r="102" />
+          <circle class="preloader__ring-progress" id="preloaderRingProgress" cx="120" cy="120" r="102" />
         </svg>
 
-        <!-- Fallback emblem if offline / non-WebGL -->
-        <div class="preloader__fallback-emblem" id="preloaderFallbackEmblem" aria-hidden="true">
-          <img src="gallery/logo-mark.png" alt="" />
-          <div class="preloader__fallback-sheen"></div>
-        </div>
+        <!-- Canvas2D fallback stage (used automatically if WebGL/CDN is offline) -->
+        <canvas class="preloader__fallback-canvas" id="preloaderFallbackCanvas" width="420" height="420" aria-hidden="true"></canvas>
       </div>
+
+      <div class="preloader__horizon-line" id="preloaderHorizonLine" aria-hidden="true"></div>
 
       <div class="preloader__wordmark-wrap" id="preloaderWordmarkWrap">
         <img src="gallery/logo-wordmark.png" alt="Morzen Industries" class="preloader__wordmark" />
       </div>
 
       <div class="preloader__counter-row">
-        <span id="preloaderStatus">INITIALIZING PRECISION CORE</span>
+        <span id="preloaderStatus">FORGING PRECISION SEAL</span>
+        <span class="preloader__sep" aria-hidden="true">·</span>
         <span class="preloader__percent" id="preloaderPercent">0%</span>
       </div>
     </div>
@@ -87,7 +88,7 @@
     <div class="container navbar__inner">
       <a href="#hero" class="brand-lockup" aria-label="Morzen Industries Home">
         <span class="brand-lockup__emblem">
-          <img src="gallery/logo-mark.png" alt="Morzen Industries Emblem" width="44" height="49" />
+          <img src="gallery/image.png" alt="Morzen Industries Emblem" width="46" height="46" />
         </span>
         <span class="brand-lockup__text">
           <span class="brand-lockup__name">MORZEN</span>
@@ -148,7 +149,7 @@
       <div class="mobile-drawer__top">
         <div class="brand-lockup">
           <span class="brand-lockup__emblem">
-            <img src="gallery/logo-mark.png" alt="Morzen Industries Emblem" width="38" height="42" />
+            <img src="gallery/image.png" alt="Morzen Industries Emblem" width="40" height="40" />
           </span>
           <span class="brand-lockup__text">
             <span class="brand-lockup__name">MORZEN</span>
@@ -196,9 +197,9 @@
   </aside>
 
   <main>
-    <!-- ===================== 1. CINEMATIC VIDEO HERO ===================== -->
-    <section class="hero" id="hero">
-      <div class="hero__media" aria-hidden="true">
+    <!-- ===================== 1. CINEMATIC VIDEO BANNER ===================== -->
+    <section class="hero hero--video-only" id="hero" aria-label="Morzen Industries Showcase Video">
+      <div class="hero__media">
         <video
           id="heroVideo"
           class="hero__video"
@@ -207,86 +208,9 @@
           loop
           playsinline
           preload="auto"
-          poster="gallery/fasteners-hero.jpg"
         >
           <source src="gallery/gemini_generated_video_7fcf4208.mp4" type="video/mp4" />
         </video>
-        <div class="hero__scrim"></div>
-        <div class="hero__grid-overlay"></div>
-        <div class="hero__particles" id="heroParticles"></div>
-      </div>
-
-      <div class="container hero__content">
-        <div class="hero__top-meta reveal-hero">
-          <span class="pill-badge">
-            <span class="pulse-dot"></span>
-            INDUSTRIAL PRODUCTS &amp; ENGINEERING SOLUTIONS
-          </span>
-          <span class="mono-tag">VADODARA · GST 24AKCPM5200E1ZU</span>
-        </div>
-
-        <h1 class="hero__title">
-          <span class="hero__title-line reveal-hero" style="--d: 0.08s">STRONGER CONNECTIONS.</span>
-          <span class="hero__title-line hero__title-line--gold reveal-hero" style="--d: 0.18s">HIGHER PERFORMANCE.</span>
-        </h1>
-
-        <p class="hero__lead reveal-hero" style="--d: 0.28s">
-          Precision-engineered <strong>Fasteners</strong>, <strong>Hydraulic Fittings</strong>,
-          <strong>High-Pressure Connectors</strong>, and <strong>FRP Cable Trays</strong> supplied to
-          global DIN, ISO, ASTM, and BS tolerances for mission-critical infrastructure.
-        </p>
-
-        <div class="hero__cta-row reveal-hero" style="--d: 0.38s">
-          <a href="#products" class="btn btn--gold btn--lg magnetic">
-            <span>Explore Product Matrix</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-              <path d="M5 12h14M13 5l7 7-7 7"/>
-            </svg>
-          </a>
-          <a href="#contact" class="btn btn--glass btn--lg magnetic" data-rfq-trigger="General Industrial Quote">
-            <span>Connect with Director</span>
-          </a>
-          <button type="button" class="video-toggle" id="videoToggleBtn" aria-label="Pause background video">
-            <span class="video-toggle__icon" id="videoToggleIcon">❚❚</span>
-            <span class="video-toggle__label" id="videoToggleLabel">Motion On</span>
-          </button>
-        </div>
-
-        <!-- Bottom Interactive Category Dock -->
-        <div class="hero__dock reveal-hero" style="--d: 0.48s">
-          <a href="#card-fasteners" class="dock-item" data-jump-category="fasteners">
-            <span class="dock-item__num">01</span>
-            <span class="dock-item__body">
-              <strong>Fasteners</strong>
-              <small>SS 304/316/316L · HT 8.8–12.9</small>
-            </span>
-            <span class="dock-item__arrow">↗</span>
-          </a>
-          <a href="#card-fittings" class="dock-item" data-jump-category="fittings">
-            <span class="dock-item__num">02</span>
-            <span class="dock-item__body">
-              <strong>Fittings</strong>
-              <small>Hydraulic Adapters &amp; Crimp</small>
-            </span>
-            <span class="dock-item__arrow">↗</span>
-          </a>
-          <a href="#card-connectors" class="dock-item" data-jump-category="connectors">
-            <span class="dock-item__num">03</span>
-            <span class="dock-item__body">
-              <strong>Connectors</strong>
-              <small>Quick-Disconnect &amp; Pneumatic</small>
-            </span>
-            <span class="dock-item__arrow">↗</span>
-          </a>
-          <a href="#card-frp" class="dock-item" data-jump-category="frp">
-            <span class="dock-item__num">04</span>
-            <span class="dock-item__body">
-              <strong>FRP Cable Trays</strong>
-              <small>Ladder, Perforated &amp; Struts</small>
-            </span>
-            <span class="dock-item__arrow">↗</span>
-          </a>
-        </div>
       </div>
     </section>
 
@@ -335,7 +259,8 @@
             </div>
 
             <div class="brand-pedestal__logo-frame">
-              <img src="gallery/logo.png" alt="Morzen Industries Official Logo" class="brand-pedestal__logo" />
+              <img src="gallery/image.png" alt="Morzen Industries Official Logo" class="brand-pedestal__logo brand-pedestal__logo--hex" />
+              <img src="gallery/logo-wordmark.png" alt="Morzen Industries" class="brand-pedestal__wordmark" />
             </div>
 
             <p class="brand-pedestal__slogan">Stronger Connections | Higher Performance</p>
@@ -913,7 +838,8 @@
     <div class="container footer__top">
       <div class="footer__brand">
         <div class="footer__logo-card">
-          <img src="gallery/logo.png" alt="Morzen Industries" width="150" />
+          <img src="gallery/image.png" alt="Morzen Industries Emblem" class="footer__logo-hex" width="96" height="96" />
+          <img src="gallery/logo-wordmark.png" alt="Morzen Industries" class="footer__logo-wordmark" width="150" />
         </div>
         <p class="footer__tagline">Stronger Connections | Higher Performance</p>
         <p class="footer__summary">
@@ -939,6 +865,7 @@
           <li><a href="quality.html">Quality &amp; Standards</a></li>
           <li><a href="industries.html">Industries Served</a></li>
           <li><a href="contact.html">Contact &amp; RFQ Desk</a></li>
+          <li><a href="logo-reveal.html">4K Brand Logo Reveal</a></li>
         </ul>
       </div>
 

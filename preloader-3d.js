@@ -1,7 +1,7 @@
 /* ==========================================================================
-   MORZEN INDUSTRIES — Cinematic 3D Loading Screen
+   MORZEN INDUSTRIES — Precision Hex-Forge 3D Preloader
    Stack: Three.js + React Three Fiber + GSAP
-   Uses the exact supplied company logo (gallery/logo-mark.png & logo-wordmark.png)
+   Uses exact supplied gallery/image.png Mi logo & gallery/logo-wordmark.png
    ========================================================================== */
 
 import React, { useEffect, useMemo, useRef } from "react";
@@ -10,32 +10,23 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import gsap from "gsap";
 
-function createSoftParticleTexture() {
-  const size = 64;
-  const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext("2d");
-  const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-  grad.addColorStop(0, "rgba(255, 234, 170, 1)");
-  grad.addColorStop(0.32, "rgba(196, 140, 24, 0.92)");
-  grad.addColorStop(0.68, "rgba(154, 102, 10, 0.35)");
-  grad.addColorStop(1, "rgba(154, 102, 10, 0)");
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, size, size);
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.needsUpdate = true;
-  return tex;
-}
+const HEX_VERTICES = [
+  [0.50, 0.944],
+  [0.912, 0.719],
+  [0.912, 0.281],
+  [0.50, 0.055],
+  [0.088, 0.281],
+  [0.088, 0.719]
+];
 
 function createStudioEnv(gl) {
   const pmrem = new THREE.PMREMGenerator(gl);
   const envScene = new THREE.Scene();
-  envScene.background = new THREE.Color(0xffffff);
+  envScene.background = new THREE.Color(0xf0ede4);
 
   const warmPanel = new THREE.Mesh(
     new THREE.PlaneGeometry(10, 6),
-    new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffe194).multiplyScalar(2.0), side: THREE.DoubleSide })
+    new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffe194).multiplyScalar(2.1), side: THREE.DoubleSide })
   );
   warmPanel.position.set(4.5, 3.2, 4.5);
   warmPanel.lookAt(0, 0, 0);
@@ -66,7 +57,6 @@ function createRoundedHexShape(radius, cornerRadius) {
   const shape = new THREE.Shape();
   const pts = [];
   for (let i = 0; i < 6; i += 1) {
-    // Point-top hexagon matching gallery/logo-mark.png orientation
     const angle = (Math.PI / 3) * i + Math.PI / 2;
     pts.push(new THREE.Vector2(Math.cos(angle) * radius, Math.sin(angle) * radius));
   }
@@ -86,91 +76,108 @@ function createRoundedHexShape(radius, cornerRadius) {
   return shape;
 }
 
-function ConvergingParticles({ animState }) {
-  const pointsRef = useRef();
-  const count = 260;
+function HexForgeTrace({ animState }) {
+  const lineRef = useRef();
+  const dotSparkRef = useRef();
+  const rippleRef = useRef();
+  const planeSize = 2.28;
 
-  const { origins, speeds, phases, particleTexture } = useMemo(() => {
-    const orig = new Float32Array(count * 3);
-    const spd = new Float32Array(count);
-    const ph = new Float32Array(count);
-    for (let i = 0; i < count; i += 1) {
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-      const radius = 3.8 + Math.random() * 5.2;
-      orig[i * 3] = Math.sin(phi) * Math.cos(theta) * radius;
-      orig[i * 3 + 1] = Math.sin(phi) * Math.sin(theta) * radius * 0.72;
-      orig[i * 3 + 2] = Math.cos(phi) * radius * 0.65 - 1.2;
-      spd[i] = 0.65 + Math.random() * 0.85;
-      ph[i] = Math.random() * Math.PI * 2;
+  const traceGeom = useMemo(() => {
+    const pts = [];
+    const stepsPerEdge = 24;
+    for (let s = 0; s < 6; s += 1) {
+      const a = HEX_VERTICES[s];
+      const b = HEX_VERTICES[(s + 1) % 6];
+      for (let k = 0; k < stepsPerEdge; k += 1) {
+        const f = k / stepsPerEdge;
+        pts.push(
+          new THREE.Vector3(
+            (a[0] + (b[0] - a[0]) * f - 0.5) * planeSize,
+            (a[1] + (b[1] - a[1]) * f - 0.5) * planeSize,
+            0.22
+          )
+        );
+      }
     }
-    return {
-      origins: orig,
-      speeds: spd,
-      phases: ph,
-      particleTexture: createSoftParticleTexture()
-    };
+    pts.push(pts[0].clone());
+    return new THREE.BufferGeometry().setFromPoints(pts);
   }, []);
 
-  const positions = useMemo(() => new Float32Array(origins), [origins]);
+  const totalVerts = 6 * 24 + 1;
 
-  useFrame((state) => {
-    if (!pointsRef.current) return;
-    const t = state.clock.getElapsedTime();
-    const converge = animState.current.converge; // 0 -> 1
-    const attr = pointsRef.current.geometry.attributes.position;
-    const arr = attr.array;
+  // 6 isometric converging guide sparks
+  const vertexSparksGeom = useMemo(() => {
+    const geo = new THREE.BufferGeometry();
+    const pos = new Float32Array(6 * 3);
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    return geo;
+  }, []);
 
-    for (let i = 0; i < count; i += 1) {
-      const idx = i * 3;
-      const ox = origins[idx];
-      const oy = origins[idx + 1];
-      const oz = origins[idx + 2];
-      const p = Math.min(1, Math.max(0, converge * speeds[i]));
-      const swirl = (1 - p) * 1.35 + t * 0.16;
-      const cosS = Math.cos(swirl * 0.35);
-      const sinS = Math.sin(swirl * 0.35);
-
-      const targetRadius = 0.45 + (i % 19) * 0.085;
-      const len = Math.hypot(ox, oy) || 1;
-      const tx = (ox / len) * targetRadius;
-      const ty = (oy / len) * targetRadius;
-      const tz = -0.3 + Math.sin(t * 0.9 + phases[i]) * 0.25;
-
-      const x = THREE.MathUtils.lerp(ox, tx, p);
-      const y = THREE.MathUtils.lerp(oy, ty, p);
-      const z = THREE.MathUtils.lerp(oz, tz, p);
-
-      arr[idx] = x * cosS - z * sinS * 0.18 + Math.sin(t + phases[i]) * 0.04;
-      arr[idx + 1] = y + Math.cos(t * 0.8 + phases[i]) * 0.04;
-      arr[idx + 2] = z;
+  useFrame(() => {
+    const s = animState.current;
+    if (lineRef.current) {
+      const drawCount = Math.max(0, Math.min(totalVerts, Math.floor(s.hexTrace * totalVerts)));
+      lineRef.current.geometry.setDrawRange(0, drawCount);
+      lineRef.current.material.opacity = s.traceAlpha;
     }
-    attr.needsUpdate = true;
-    pointsRef.current.rotation.z = t * 0.03;
+
+    if (dotSparkRef.current) {
+      const arr = dotSparkRef.current.geometry.attributes.position.array;
+      const inDist = THREE.MathUtils.lerp(2.35, 1.0, s.sparkConverge);
+      for (let i = 0; i < 6; i += 1) {
+        const v = HEX_VERTICES[i];
+        arr[i * 3] = (v[0] - 0.5) * planeSize * inDist;
+        arr[i * 3 + 1] = (v[1] - 0.5) * planeSize * inDist;
+        arr[i * 3 + 2] = 0.22;
+      }
+      dotSparkRef.current.geometry.attributes.position.needsUpdate = true;
+      dotSparkRef.current.material.opacity = s.sparkAlpha;
+    }
+
+    if (rippleRef.current) {
+      const rp = s.dotRipple;
+      const dotX = (0.7159 - 0.5) * planeSize;
+      const dotY = (0.683 - 0.5) * planeSize;
+      rippleRef.current.position.set(dotX, dotY, 0.23);
+      rippleRef.current.scale.setScalar(0.18 + rp * 0.55);
+      rippleRef.current.material.opacity = rp > 0.01 && rp < 0.99 ? Math.sin(rp * Math.PI) * 0.85 : 0;
+    }
   });
 
   return React.createElement(
-    "points",
-    { ref: pointsRef },
+    React.Fragment,
+    null,
     React.createElement(
-      "bufferGeometry",
-      null,
-      React.createElement("bufferAttribute", {
-        attach: "attributes-position",
-        count,
-        array: positions,
-        itemSize: 3
+      "line",
+      { ref: lineRef, geometry: traceGeom },
+      React.createElement("lineBasicMaterial", {
+        color: "#c6911e",
+        transparent: true,
+        opacity: 0.95
       })
     ),
-    React.createElement("pointsMaterial", {
-      map: particleTexture,
-      size: 0.145,
-      transparent: true,
-      opacity: 0.88,
-      depthWrite: false,
-      blending: THREE.NormalBlending,
-      color: "#b88216"
-    })
+    React.createElement(
+      "points",
+      { ref: dotSparkRef, geometry: vertexSparksGeom },
+      React.createElement("pointsMaterial", {
+        color: "#b88216",
+        size: 0.085,
+        transparent: true,
+        opacity: 0.95,
+        depthWrite: false
+      })
+    ),
+    React.createElement(
+      "mesh",
+      { ref: rippleRef },
+      React.createElement("ringGeometry", { args: [0.22, 0.255, 48] }),
+      React.createElement("meshBasicMaterial", {
+        color: "#d4a237",
+        transparent: true,
+        opacity: 0,
+        side: THREE.DoubleSide
+      })
+    )
   );
 }
 
@@ -178,6 +185,7 @@ function HexEmblem({ animState }) {
   const groupRef = useRef();
   const sweepLightRef = useRef();
   const rimMatRef = useRef();
+  const hexMatRef = useRef();
   const { gl, scene, camera } = useThree();
 
   useEffect(() => {
@@ -190,30 +198,30 @@ function HexEmblem({ animState }) {
   }, [gl, scene]);
 
   const hexGeo = useMemo(() => {
-    const shape = createRoundedHexShape(1.06, 0.14);
+    const shape = createRoundedHexShape(1.03, 0.14);
     const geo = new THREE.ExtrudeGeometry(shape, {
       depth: 0.2,
       bevelEnabled: true,
       bevelSegments: 5,
       steps: 1,
-      bevelSize: 0.06,
-      bevelThickness: 0.07
+      bevelSize: 0.055,
+      bevelThickness: 0.065
     });
     geo.center();
     return geo;
   }, []);
 
   const goldRimGeo = useMemo(() => {
-    const outer = createRoundedHexShape(1.13, 0.15);
-    const hole = createRoundedHexShape(1.065, 0.14);
+    const outer = createRoundedHexShape(1.08, 0.15);
+    const hole = createRoundedHexShape(1.035, 0.14);
     outer.holes.push(hole);
     const geo = new THREE.ExtrudeGeometry(outer, {
-      depth: 0.05,
+      depth: 0.045,
       bevelEnabled: true,
       bevelSegments: 3,
       steps: 1,
-      bevelSize: 0.015,
-      bevelThickness: 0.02
+      bevelSize: 0.012,
+      bevelThickness: 0.018
     });
     geo.center();
     return geo;
@@ -221,7 +229,7 @@ function HexEmblem({ animState }) {
 
   const logoShaderMat = useMemo(() => {
     const loader = new THREE.TextureLoader();
-    const tex = loader.load("gallery/logo-mark.png");
+    const tex = loader.load("gallery/image.png");
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = 8;
 
@@ -229,8 +237,11 @@ function HexEmblem({ animState }) {
       transparent: true,
       uniforms: {
         uTex: { value: tex },
-        uAssemble: { value: 0 },
-        uSweep: { value: -0.6 },
+        uHexAlpha: { value: 0 },
+        uLigature: { value: 0 },
+        uDotDrop: { value: 0.16 },
+        uDotAlpha: { value: 0 },
+        uSweep: { value: -0.4 },
         uGlow: { value: 0 }
       },
       vertexShader: `
@@ -242,7 +253,10 @@ function HexEmblem({ animState }) {
       `,
       fragmentShader: `
         uniform sampler2D uTex;
-        uniform float uAssemble;
+        uniform float uHexAlpha;
+        uniform float uLigature;
+        uniform float uDotDrop;
+        uniform float uDotAlpha;
         uniform float uSweep;
         uniform float uGlow;
         varying vec2 vUv;
@@ -250,26 +264,41 @@ function HexEmblem({ animState }) {
         void main() {
           vec4 texel = texture2D(uTex, vUv);
           if (texel.a < 0.04) discard;
+          if (texel.r > 0.78 && texel.g > 0.75 && texel.b > 0.68) discard;
 
-          // Detect gold monogram vs charcoal hex body
           float isGold = smoothstep(0.18, 0.42, texel.r - texel.b * 0.6);
 
-          // Metallic assembly mask: charcoal base appears first, gold Mi assembles radially + vertically
-          float distCenter = length(vUv - vec2(0.5, 0.5));
-          float assembleWave = smoothstep(uAssemble * 1.35 - 0.25, uAssemble * 1.35, distCenter * 0.7 + (1.0 - vUv.y) * 0.45);
-          float goldMask = 1.0 - assembleWave;
+          // Static circular dot mask at (0.7159, 0.683)
+          vec2 sDelta = (vUv - vec2(0.7159, 0.683)) / vec2(0.088, 0.078);
+          float inStaticDot = 1.0 - smoothstep(0.88, 1.02, length(sDelta));
 
-          // Diagonal golden sweep light across Mi surface
+          // Sample independently descending circular dot
+          vec2 dotSampleUv = vec2(vUv.x, vUv.y - uDotDrop);
+          vec2 dDelta = (dotSampleUv - vec2(0.7159, 0.683)) / vec2(0.088, 0.078);
+          float inDroppedDot = 1.0 - smoothstep(0.88, 1.02, length(dDelta));
+          vec4 dotTex = texture2D(uTex, dotSampleUv);
+          float dotGold = smoothstep(0.18, 0.42, dotTex.r - dotTex.b * 0.6);
+
+          // Continuous molten-gold calligraphic sweep across M -> i ligature (x: 0.18 -> 0.84)
+          float sweepFront = 0.16 + uLigature * 0.72;
+          float ligReveal = 1.0 - smoothstep(sweepFront - 0.07, sweepFront + 0.01, vUv.x + (1.0 - vUv.y) * 0.06);
+          float forgeGlow = exp(-pow((vUv.x - sweepFront) * 28.0, 2.0)) * step(0.01, uLigature) * (1.0 - step(0.99, uLigature));
+          float goldMask = ligReveal * (1.0 - inStaticDot);
+
+          // Diagonal golden specular reflection across completed Mi
           float diag = (vUv.x * 0.72 + vUv.y * 0.68);
-          float beam = exp(-pow((diag - uSweep) * 9.5, 2.0));
+          float beam = exp(-pow((diag - uSweep) * 10.5, 2.0));
 
           vec3 col = texel.rgb;
-          col += isGold * beam * vec3(0.45, 0.36, 0.14);
-          col += isGold * uGlow * vec3(0.28, 0.21, 0.06);
+          col += isGold * (beam * vec3(0.42, 0.34, 0.12) + forgeGlow * vec3(0.55, 0.42, 0.14));
+          col += isGold * uGlow * vec3(0.2, 0.15, 0.05);
 
-          float alpha = texel.a * mix(1.0, goldMask, isGold);
+          float alpha = mix(uHexAlpha, goldMask * uHexAlpha, isGold);
+          float dotVis = inDroppedDot * dotGold * uDotAlpha;
+          col = mix(col, dotTex.rgb + beam * vec3(0.42, 0.34, 0.12), dotVis);
+          alpha = max(alpha, dotVis);
+
           if (alpha < 0.02) discard;
-
           gl_FragColor = vec4(col, alpha);
         }
       `
@@ -282,51 +311,61 @@ function HexEmblem({ animState }) {
 
     if (groupRef.current) {
       groupRef.current.scale.setScalar(s.hexScale);
-      groupRef.current.position.y = s.hexY + Math.sin(t * 1.6) * 0.025;
-      groupRef.current.rotation.y = s.hexRotY + state.pointer.x * 0.16;
-      groupRef.current.rotation.x = s.hexRotX - state.pointer.y * 0.1;
+      groupRef.current.position.y = Math.sin(t * 1.4) * 0.016;
+      groupRef.current.rotation.y = s.hexRotY + state.pointer.x * 0.14;
+      groupRef.current.rotation.x = s.hexRotX - state.pointer.y * 0.09;
+    }
+
+    if (hexMatRef.current) {
+      hexMatRef.current.opacity = s.hexAlpha * 0.96;
     }
 
     if (sweepLightRef.current) {
-      sweepLightRef.current.position.x = -3.2 + s.sweep * 6.4;
-      sweepLightRef.current.position.y = 2.1 - s.sweep * 2.2;
-      sweepLightRef.current.intensity = 5.5 + s.glow * 6.0;
+      sweepLightRef.current.position.x = -3.0 + s.sweep * 6.0;
+      sweepLightRef.current.position.y = 2.0 - s.sweep * 2.0;
+      sweepLightRef.current.intensity = 5.0 + s.glow * 5.0;
     }
 
     if (rimMatRef.current) {
-      rimMatRef.current.emissiveIntensity = 0.25 + s.glow * 1.35;
+      rimMatRef.current.opacity = s.hexAlpha;
+      rimMatRef.current.emissiveIntensity = 0.25 + s.glow * 1.1;
     }
 
-    logoShaderMat.uniforms.uAssemble.value = s.assemble;
+    logoShaderMat.uniforms.uHexAlpha.value = s.hexAlpha;
+    logoShaderMat.uniforms.uLigature.value = s.ligature;
+    logoShaderMat.uniforms.uDotDrop.value = s.dotDrop;
+    logoShaderMat.uniforms.uDotAlpha.value = s.dotAlpha;
     logoShaderMat.uniforms.uSweep.value = s.sweep;
     logoShaderMat.uniforms.uGlow.value = s.glow;
 
     camera.position.z = s.camZ;
-    camera.position.x = state.pointer.x * 0.18;
-    camera.position.y = 0.18 + state.pointer.y * 0.12;
-    camera.lookAt(0, 0.05, 0);
+    camera.position.x = state.pointer.x * 0.15;
+    camera.position.y = 0.1 + state.pointer.y * 0.1;
+    camera.lookAt(0, 0, 0);
   });
 
   return React.createElement(
     React.Fragment,
     null,
-    React.createElement("ambientLight", { intensity: 0.72, color: "#fffaf0" }),
+    React.createElement("ambientLight", { intensity: 0.78, color: "#fffaf0" }),
     React.createElement("directionalLight", { position: [3.5, 4.5, 4.5], intensity: 2.3, color: "#ffe199" }),
-    React.createElement("directionalLight", { position: [-4.0, -2.0, 2.5], intensity: 1.35, color: "#e2e8f0" }),
-    React.createElement("pointLight", { ref: sweepLightRef, position: [-2.5, 1.5, 2.6], intensity: 5.5, distance: 10, color: "#ffe18c" }),
+    React.createElement("directionalLight", { position: [-4.0, -2.0, 2.5], intensity: 1.3, color: "#e2e8f0" }),
+    React.createElement("pointLight", { ref: sweepLightRef, position: [-2.5, 1.5, 2.6], intensity: 5.0, distance: 10, color: "#ffe18c" }),
     React.createElement(
       "group",
-      { ref: groupRef, position: [0, 0.08, 0] },
+      { ref: groupRef, position: [0, 0.04, 0] },
       React.createElement(
         "mesh",
         { geometry: hexGeo },
         React.createElement("meshPhysicalMaterial", {
-          color: "#111216",
-          metalness: 0.88,
-          roughness: 0.22,
-          clearcoat: 0.9,
+          ref: hexMatRef,
+          color: "#121110",
+          metalness: 0.85,
+          roughness: 0.26,
+          clearcoat: 0.85,
           clearcoatRoughness: 0.18,
-          envMapIntensity: 1.6
+          transparent: true,
+          opacity: 0
         })
       ),
       React.createElement(
@@ -336,15 +375,17 @@ function HexEmblem({ animState }) {
           ref: rimMatRef,
           color: "#d4a237",
           metalness: 0.95,
-          roughness: 0.2,
+          roughness: 0.22,
           emissive: "#b8821c",
-          emissiveIntensity: 0.25
+          emissiveIntensity: 0.25,
+          transparent: true,
+          opacity: 0
         })
       ),
       React.createElement(
         "mesh",
         { position: [0, 0, 0.178], material: logoShaderMat },
-        React.createElement("planeGeometry", { args: [2.04, 2.27] })
+        React.createElement("planeGeometry", { args: [2.22, 2.34] })
       )
     )
   );
@@ -356,9 +397,9 @@ function PreloaderScene({ animState }) {
     {
       dpr: [1, 2],
       gl: { antialias: true, alpha: true, powerPreference: "high-performance" },
-      camera: { position: [0, 0.2, 6.0], fov: 38 }
+      camera: { position: [0, 0.1, 5.4], fov: 38 }
     },
-    React.createElement(ConvergingParticles, { animState }),
+    React.createElement(HexForgeTrace, { animState }),
     React.createElement(HexEmblem, { animState })
   );
 }
@@ -369,26 +410,32 @@ function initR3FPreloader() {
   const ringProgress = document.getElementById("preloaderRingProgress");
   const percentEl = document.getElementById("preloaderPercent");
   const statusEl = document.getElementById("preloaderStatus");
+  const horizonLine = document.getElementById("preloaderHorizonLine");
   const wordmarkWrap = document.getElementById("preloaderWordmarkWrap");
   const skipBtn = document.getElementById("preloaderSkip");
 
   if (!preloader || !canvasHost || !ringProgress || !percentEl) return;
 
-  // Signal to classic fallback that R3F + GSAP has taken control
   window.__MORZEN_R3F_ACTIVE__ = true;
 
-  const CIRC = 2 * Math.PI * 100; // r = 100 -> 628.3185
+  const CIRC = 2 * Math.PI * 102;
   const animState = {
     current: {
-      converge: 0,
-      hexScale: 0.42,
-      hexY: -0.45,
-      hexRotY: -0.95,
-      hexRotX: 0.35,
-      assemble: 0,
-      sweep: -0.4,
+      sparkConverge: 0,
+      sparkAlpha: 1,
+      hexTrace: 0,
+      traceAlpha: 1,
+      hexScale: 0.9,
+      hexRotY: -0.45,
+      hexRotX: 0.18,
+      hexAlpha: 0,
+      ligature: 0,
+      dotDrop: 0.16,
+      dotAlpha: 0,
+      dotRipple: 0,
+      sweep: -0.35,
       glow: 0,
-      camZ: 6.2,
+      camZ: 5.4,
       progress: 0
     }
   };
@@ -413,8 +460,8 @@ function initR3FPreloader() {
       setTimeout(() => {
         if (root) root.unmount();
         preloader.remove();
-      }, 900);
-    }, 320);
+      }, 850);
+    }, 380);
   }
 
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -429,34 +476,42 @@ function initR3FPreloader() {
   });
 
   if (prefersReduced) {
-    animState.current.converge = 1;
-    animState.current.hexScale = 1;
-    animState.current.hexY = 0;
-    animState.current.hexRotY = 0;
-    animState.current.hexRotX = 0;
-    animState.current.assemble = 1;
-    animState.current.camZ = 4.35;
+    Object.assign(animState.current, {
+      sparkConverge: 1,
+      sparkAlpha: 0,
+      traceAlpha: 0,
+      hexScale: 1,
+      hexRotY: 0,
+      hexRotX: 0,
+      hexAlpha: 1,
+      ligature: 1,
+      dotDrop: 0,
+      dotAlpha: 1,
+      camZ: 4.35
+    });
+    horizonLine?.classList.add("is-expanded");
     wordmarkWrap?.classList.add("is-revealed");
     tl.to(animState.current, { progress: 100, duration: 0.45 });
   } else {
-    tl.to(animState.current, { converge: 1, duration: 1.3, ease: "power2.inOut" }, 0)
-      .to(
-        animState.current,
-        { hexScale: 1, hexY: 0, hexRotY: 0, hexRotX: 0, camZ: 4.35, duration: 1.45, ease: "power3.out" },
-        0.15
-      )
-      .to(animState.current, { progress: 42, duration: 1.1, ease: "power1.inOut" }, 0)
+    tl.to(animState.current, { sparkConverge: 1, duration: 0.55, ease: "power2.out" }, 0)
+      .to(animState.current, { hexTrace: 1, duration: 0.85, ease: "power2.inOut" }, 0.32)
+      .to(animState.current, { hexAlpha: 1, hexScale: 1, hexRotY: 0, hexRotX: 0, camZ: 4.35, duration: 1.05, ease: "power3.out" }, 0.68)
+      .to(animState.current, { sparkAlpha: 0, traceAlpha: 0, duration: 0.45 }, 1.15)
+      .to(animState.current, { progress: 34, duration: 1.0, ease: "power1.inOut" }, 0)
       .call(() => {
-        if (statusEl) statusEl.textContent = "ASSEMBLING METALLIC SEAL";
-      }, null, 0.85)
-      .to(animState.current, { assemble: 1, duration: 1.05, ease: "power2.out" }, 0.9)
-      .to(animState.current, { sweep: 1.5, duration: 1.3, ease: "power2.inOut" }, 1.15)
-      .to(animState.current, { progress: 84, duration: 1.25, ease: "power1.out" }, 1.1)
+        if (statusEl) statusEl.textContent = "CRAFTING LIQUID GOLD";
+      }, null, 1.05)
+      .to(animState.current, { ligature: 1, duration: 1.05, ease: "power2.inOut" }, 1.15)
+      .to(animState.current, { dotDrop: 0, dotAlpha: 1, duration: 0.65, ease: "power3.out" }, 1.85)
+      .to(animState.current, { dotRipple: 1, duration: 0.65, ease: "power2.out" }, 2.38)
+      .to(animState.current, { progress: 78, duration: 1.4, ease: "power1.out" }, 1.0)
       .call(() => {
         if (statusEl) statusEl.textContent = "MORZEN INDUSTRIES";
+        horizonLine?.classList.add("is-expanded");
         wordmarkWrap?.classList.add("is-revealed");
-      }, null, 2.05)
-      .to(animState.current, { progress: 100, glow: 1, duration: 0.75, ease: "power2.out" }, 2.25);
+      }, null, 2.35)
+      .to(animState.current, { sweep: 1.45, duration: 0.95, ease: "power2.inOut" }, 2.45)
+      .to(animState.current, { progress: 100, glow: 1, duration: 0.9, ease: "power2.out" }, 2.4);
   }
 
   skipBtn?.addEventListener("click", () => {
@@ -464,6 +519,7 @@ function initR3FPreloader() {
     animState.current.progress = 100;
     percentEl.textContent = "100%";
     ringProgress.style.strokeDashoffset = "0";
+    horizonLine?.classList.add("is-expanded");
     wordmarkWrap?.classList.add("is-revealed");
     finishPreloader();
   });

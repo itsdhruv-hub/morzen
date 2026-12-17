@@ -1,0 +1,192 @@
+:root {
+  --paper: #f0ede4;
+  --paper-soft: #f7f5ef;
+  --ink: #121318;
+  --gold: #c6911e;
+  --gold-bright: #e3b448;
+  --border: rgba(18, 19, 24, 0.12);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100svh;
+  background: #eae5da;
+  color: var(--ink);
+  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 2.4vw, 28px);
+}
+
+.reveal-shell {
+  width: min(1060px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reveal-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.reveal-brand-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #5b4310;
+}
+
+.reveal-brand-tag .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.reveal-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.35), rgba(236, 231, 219, 0.38)),
+    url("gallery/light-texture.png");
+  background-repeat: no-repeat, repeat;
+  background-size: cover, 360px auto;
+  border: 1px solid rgba(198, 145, 30, 0.32);
+  box-shadow: 0 28px 70px rgba(18, 19, 24, 0.14);
+}
+
+.reveal-canvas,
+.reveal-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.reveal-final-ref {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background-color: var(--paper);
+  background-image: url("gallery/light-texture.png");
+  background-repeat: repeat;
+  background-size: 360px auto;
+  background-blend-mode: soft-light;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.reveal-final-ref.is-active {
+  opacity: 1;
+}
+
+.reveal-final-ref img {
+  height: 68%;
+  width: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  display: block;
+  mix-blend-mode: multiply;
+}
+
+.reveal-controls {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  backdrop-filter: blur(10px);
+}
+
+.reveal-scenes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: #6b7280;
+}
+
+.reveal-scenes span.is-active {
+  color: #8f630a;
+  font-weight: 700;
+}
+
+.reveal-progress {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(18, 19, 24, 0.08);
+  overflow: hidden;
+}
+
+.reveal-progress__fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #9d6f0d, #e0b044);
+}
+
+.reveal-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.reveal-btn {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reveal-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--gold);
+}
+
+.reveal-btn--gold {
+  background: linear-gradient(135deg, #d4a237, #efc463);
+  border-color: transparent;
+  color: #111319;
+}
+
+.reveal-btn--ghost {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.reveal-time {
+  margin-left: auto;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  color: #4b515d;
+}

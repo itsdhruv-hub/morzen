@@ -8,7 +8,7 @@ document.documentElement.classList.remove("no-js");
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ------------------------------------------------------------------------
-     0. Preloader Failsafe / Offline Canvas2D + CSS 3D Engine
+     0. Preloader Failsafe / Offline Precision Hex-Forge Canvas2D Engine
      Activates automatically if R3F + GSAP ESM CDN is unavailable or offline.
      ------------------------------------------------------------------------ */
   const preloaderEl = document.getElementById("morzen-preloader");
@@ -16,103 +16,222 @@ document.documentElement.classList.remove("no-js");
     setTimeout(() => {
       if (window.__MORZEN_R3F_ACTIVE__) return;
 
-      const host = document.getElementById("preloaderCanvasHost");
-      const fallbackEmblem = document.getElementById("preloaderFallbackEmblem");
+      const canvas = document.getElementById("preloaderFallbackCanvas");
+      const horizonLine = document.getElementById("preloaderHorizonLine");
       const wordmarkWrap = document.getElementById("preloaderWordmarkWrap");
       const ringProgress = document.getElementById("preloaderRingProgress");
       const percentEl = document.getElementById("preloaderPercent");
       const statusEl = document.getElementById("preloaderStatus");
       const skipBtn = document.getElementById("preloaderSkip");
 
-      const canvas = document.createElement("canvas");
-      host?.appendChild(canvas);
+      if (!canvas) return;
+      canvas.classList.add("is-active");
       const ctx = canvas.getContext("2d");
 
-      function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
-      resizeCanvas();
-      window.addEventListener("resize", resizeCanvas, { passive: true });
+      const logoImg = new Image();
+      logoImg.src = "gallery/image.png";
 
-      const particles = Array.from({ length: 140 }, () => {
-        const angle = Math.random() * Math.PI * 2;
-        const dist = 160 + Math.random() * Math.max(window.innerWidth, window.innerHeight) * 0.55;
-        return {
-          angle,
-          dist,
-          speed: 0.7 + Math.random() * 0.8,
-          size: 1.2 + Math.random() * 2.4,
-          alpha: 0.4 + Math.random() * 0.6
-        };
-      });
+      const HEX_PTS = [
+        [0.50, 0.056],
+        [0.912, 0.281],
+        [0.912, 0.719],
+        [0.50, 0.945],
+        [0.088, 0.719],
+        [0.088, 0.281]
+      ];
 
-      const CIRC = 2 * Math.PI * 100;
-      const totalMs = prefersReducedMotion ? 450 : 2300;
-      const startTime = performance.now();
+      const CIRC = 2 * Math.PI * 102;
+      const totalMs = prefersReducedMotion ? 500 : 3200;
+      let startTime = null;
       let done = false;
       let rafId = 0;
 
-      fallbackEmblem?.classList.add("is-active");
+      function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+      function easeOutCubic(v) { return 1 - Math.pow(1 - clamp01(v), 3); }
 
       function finishFallback() {
         if (done) return;
         done = true;
         cancelAnimationFrame(rafId);
-        window.removeEventListener("resize", resizeCanvas);
         preloaderEl.classList.add("is-glowing");
         document.body.classList.remove("is-preloading");
         setTimeout(() => {
           preloaderEl.classList.add("is-done");
           setTimeout(() => preloaderEl.remove(), 850);
-        }, 240);
+        }, 320);
       }
 
       skipBtn?.addEventListener("click", () => {
         if (percentEl) percentEl.textContent = "100%";
         if (ringProgress) ringProgress.style.strokeDashoffset = "0";
+        horizonLine?.classList.add("is-expanded");
         wordmarkWrap?.classList.add("is-revealed");
         finishFallback();
       });
 
       function tick(now) {
         if (done) return;
-        const elapsed = now - startTime;
+        if (startTime === null) startTime = now;
+        const elapsed = Math.max(0, now - startTime);
         const t = Math.min(1, elapsed / totalMs);
-        const eased = 1 - Math.pow(1 - t, 2.5);
-        const pct = Math.min(100, Math.round(eased * 100));
+        const pct = Math.min(100, Math.round(t * 100));
 
         if (percentEl) percentEl.textContent = `${pct}%`;
         if (ringProgress) ringProgress.style.strokeDashoffset = String(CIRC * (1 - pct / 100));
 
-        if (pct >= 35 && statusEl && !fallbackEmblem?.classList.contains("is-sweeping")) {
-          statusEl.textContent = "ASSEMBLING METALLIC SEAL";
-          fallbackEmblem?.classList.add("is-sweeping");
-        }
-        if (pct >= 72 && wordmarkWrap && !wordmarkWrap.classList.contains("is-revealed")) {
+        if (t >= 0.34 && statusEl) statusEl.textContent = "CRAFTING LIQUID GOLD";
+        if (t >= 0.74) {
           if (statusEl) statusEl.textContent = "MORZEN INDUSTRIES";
-          wordmarkWrap.classList.add("is-revealed");
+          horizonLine?.classList.add("is-expanded");
+          wordmarkWrap?.classList.add("is-revealed");
         }
 
         if (ctx) {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          const cx = canvas.width / 2;
-          const cy = canvas.height / 2 - 44;
-          for (const p of particles) {
-            const prog = Math.min(1, eased * p.speed * 1.15);
-            const r = p.dist * (1 - prog * 0.78);
-            const a = p.angle + (1 - prog) * 1.4;
-            const x = cx + Math.cos(a) * r;
-            const y = cy + Math.sin(a) * r * 0.78;
+          const w = canvas.width;
+          const h = canvas.height;
+          ctx.clearRect(0, 0, w, h);
+
+          const pad = w * 0.14;
+          const size = w - pad * 2;
+          const scale = 0.92 + 0.08 * easeOutCubic(t / 0.55);
+
+          ctx.save();
+          ctx.translate(w / 2, h / 2);
+          ctx.scale(scale, scale);
+          ctx.translate(-w / 2, -h / 2);
+
+          // 1. Matte black hexagon materialization (0.18 -> 0.42)
+          const hexAlpha = easeOutCubic((t - 0.18) / 0.24);
+          if (hexAlpha > 0) {
+            ctx.save();
             ctx.beginPath();
-            ctx.arc(x, y, p.size, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(176, 122, 16, ${(p.alpha * (0.38 + prog * 0.58)).toFixed(2)})`;
+            HEX_PTS.forEach((pt, idx) => {
+              const px = pad + pt[0] * size;
+              const py = pad + pt[1] * size;
+              if (idx === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            });
+            ctx.closePath();
+            ctx.globalAlpha = hexAlpha;
+            ctx.fillStyle = "#121110";
+            ctx.shadowColor = "rgba(17, 19, 25, 0.22)";
+            ctx.shadowBlur = 24;
+            ctx.shadowOffsetY = 12;
             ctx.fill();
-            ctx.beginPath();
-            ctx.arc(x - p.size * 0.2, y - p.size * 0.2, p.size * 0.45, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(242, 201, 104, ${(p.alpha * (0.45 + prog * 0.5)).toFixed(2)})`;
-            ctx.fill();
+            ctx.restore();
           }
+
+          // 2. Hexagonal golden laser trace (0.0 -> 0.38)
+          const traceP = clamp01(t / 0.34);
+          const traceFade = 1 - clamp01((t - 0.34) / 0.14);
+          if (traceP > 0 && traceFade > 0) {
+            ctx.save();
+            ctx.globalAlpha = traceFade;
+            ctx.strokeStyle = "#c6911e";
+            ctx.lineWidth = 3;
+            ctx.shadowColor = "rgba(212, 162, 55, 0.7)";
+            ctx.shadowBlur = 10;
+            ctx.beginPath();
+            const segF = traceP * 6;
+            for (let s = 0; s < 6; s += 1) {
+              const a = HEX_PTS[s];
+              const b = HEX_PTS[(s + 1) % 6];
+              const ax = pad + a[0] * size;
+              const ay = pad + a[1] * size;
+              const bx = pad + b[0] * size;
+              const by = pad + b[1] * size;
+              if (s === 0) ctx.moveTo(ax, ay);
+              if (segF >= s + 1) ctx.lineTo(bx, by);
+              else if (segF > s) {
+                const fr = segF - s;
+                ctx.lineTo(ax + (bx - ax) * fr, ay + (by - ay) * fr);
+              }
+            }
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // 3. Liquid-gold M -> i ligature sweep + descending circular dot (0.34 -> 0.78)
+          if (logoImg.complete && t >= 0.32) {
+            const ligP = easeOutCubic((t - 0.32) / 0.32);
+            const dotP = easeOutCubic((t - 0.56) / 0.2);
+
+            // M -> i ligature clipped inside hexagon, excluding static dot region
+            const sweepW = size * (0.16 + ligP * 0.72);
+            ctx.save();
+            ctx.beginPath();
+            HEX_PTS.forEach((pt, idx) => {
+              const px = pad + pt[0] * size;
+              const py = pad + pt[1] * size;
+              if (idx === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            });
+            ctx.closePath();
+            ctx.clip();
+
+            ctx.beginPath();
+            ctx.rect(pad, pad, sweepW, size);
+            ctx.clip();
+            ctx.drawImage(logoImg, pad, pad, size, size);
+
+            // Hide dot until dotP descends it cleanly
+            if (dotP < 0.99) {
+              ctx.fillStyle = "#121110";
+              ctx.beginPath();
+              ctx.ellipse(pad + size * 0.7159, pad + size * 0.317, size * 0.085, size * 0.075, 0, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+
+            // Descending exact circular dot from gallery/image.png
+            if (dotP > 0) {
+              const dy = -size * 0.14 * (1 - dotP);
+              ctx.save();
+              ctx.globalAlpha = dotP;
+              ctx.beginPath();
+              ctx.ellipse(pad + size * 0.7159, pad + size * 0.317 + dy, size * 0.076, size * 0.068, 0, 0, Math.PI * 2);
+              ctx.clip();
+              ctx.drawImage(logoImg, pad, pad + dy, size, size);
+              ctx.restore();
+            }
+
+            // Ripple ring when dot locks in (0.72 -> 0.90)
+            const ripP = clamp01((t - 0.72) / 0.18);
+            if (ripP > 0 && ripP < 1) {
+              ctx.save();
+              ctx.strokeStyle = `rgba(212, 162, 55, ${(1 - ripP) * 0.8})`;
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.arc(pad + size * 0.7159, pad + size * 0.317, size * (0.06 + ripP * 0.11), 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.restore();
+            }
+
+            // Diagonal golden specular reflection (0.74 -> 0.96)
+            const refP = clamp01((t - 0.74) / 0.22);
+            if (refP > 0 && refP < 1) {
+              const rx = pad + (-0.25 + refP * 1.5) * size;
+              ctx.save();
+              ctx.beginPath();
+              HEX_PTS.forEach((pt, idx) => {
+                const px = pad + pt[0] * size;
+                const py = pad + pt[1] * size;
+                if (idx === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+              });
+              ctx.closePath();
+              ctx.clip();
+              const sheen = ctx.createLinearGradient(rx - 55, pad, rx + 55, pad + size);
+              sheen.addColorStop(0, "rgba(255, 240, 185, 0)");
+              sheen.addColorStop(0.5, "rgba(255, 240, 185, 0.36)");
+              sheen.addColorStop(1, "rgba(255, 240, 185, 0)");
+              ctx.fillStyle = sheen;
+              ctx.fillRect(pad, pad, size, size);
+              ctx.restore();
+            }
+          }
+
+          ctx.restore();
         }
 
         if (t < 1) {

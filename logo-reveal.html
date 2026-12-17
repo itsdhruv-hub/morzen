@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morzen Industries — Luxury Mi Brand Reveal (4K 16:9)</title>
+  <link rel="icon" type="image/png" href="gallery/image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="logo-reveal.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.3.1",
+        "react-dom": "https://esm.sh/react-dom@18.3.1",
+        "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+        "three": "https://esm.sh/three@0.170.0",
+        "gsap": "https://esm.sh/gsap@3.12.5"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="reveal-studio-root"></div>
+
+  <script type="module" src="logo-reveal.js"></script>
+  <!-- Offline / Local Fallback if ESM CDN is unavailable -->
+  <script>
+    setTimeout(function () {
+      if (window.__MORZEN_REVEAL_MOUNTED__) return;
+      var root = document.getElementById("reveal-studio-root");
+      if (!root) return;
+
+      root.innerHTML = [
+        '<div class="reveal-shell">',
+        '  <header class="reveal-topbar">',
+        '    <div class="reveal-brand-tag"><span class="dot"></span> MORZEN INDUSTRIES · LUXURY BRAND REVEAL (16:9 · 4K READY)</div>',
+        '    <a href="index.html" class="reveal-btn reveal-btn--ghost">← Back to Website</a>',
+        '  </header>',
+        '  <div class="reveal-stage" id="revealStage">',
+        '    <canvas id="fallbackRevealCanvas" class="reveal-canvas" width="1920" height="1080"></canvas>',
+        '    <div class="reveal-final-ref" id="finalRefLayer"><img src="gallery/image.png" alt="Morzen Mi Logo" /></div>',
+        '  </div>',
+        '  <div class="reveal-controls">',
+        '    <div class="reveal-scenes" id="sceneList">',
+        '      <span data-s="1">01 Spark</span>',
+        '      <span data-s="2">02 Hexagon</span>',
+        '      <span data-s="3">03 Liquid Gold Mi</span>',
+        '      <span data-s="4">04 Reflection</span>',
+        '      <span data-s="5">05 Final Hold (2s)</span>',
+        '    </div>',
+        '    <div class="reveal-progress"><div class="reveal-progress__fill" id="revealBar"></div></div>',
+        '    <div class="reveal-btn-row">',
+        '      <button type="button" class="reveal-btn reveal-btn--gold" id="btnReplay">↻ Replay (8.8s)</button>',
+        '      <button type="button" class="reveal-btn" id="btnFullscreen">⛶ Fullscreen</button>',
+        '      <button type="button" class="reveal-btn" id="btnExport4K">↓ Export 4K Frame (3840×2160)</button>',
+        '      <span class="reveal-time" id="revealTime">0.0s / 8.8s</span>',
+        '    </div>',
+        '  </div>',
+        '</div>'
+      ].join("");
+
+      var stage = document.getElementById("revealStage");
+      var canvas = document.getElementById("fallbackRevealCanvas");
+      var ctx = canvas.getContext("2d");
+      var finalRef = document.getElementById("finalRefLayer");
+      var bar = document.getElementById("revealBar");
+      var timeEl = document.getElementById("revealTime");
+      var scenes = Array.from(document.querySelectorAll("#sceneList span"));
+
+      var img = new Image();
+      img.src = "gallery/image.png";
+
+      var DURATION = 8.8;
+      var HOLD_START = 6.8;
+      var raf = 0;
+      var t0 = null;
+
+      var HEX_PTS = [
+        [0.50, 0.056],
+        [0.912, 0.281],
+        [0.912, 0.719],
+        [0.50, 0.945],
+        [0.088, 0.719],
+        [0.088, 0.281]
+      ];
+
+      function easeOutCubic(x) { return 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3); }
+      function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+
+      function drawFrame(now) {
+        if (t0 === null) t0 = now;
+        var elapsed = Math.min(DURATION, Math.max(0, (now - t0) / 1000));
+        var w = canvas.width;
+        var h = canvas.height;
+
+        // Off-white textured paper background matching gallery/image.png (#f0ede4)
+        ctx.fillStyle = "#f0ede4";
+        ctx.fillRect(0, 0, w, h);
+
+        var logoSize = h * 0.62;
+        var lx = (w - logoSize) / 2;
+        var ly = (h - logoSize) / 2;
+
+        // Soft camera push-in scale
+        var camScale = elapsed < HOLD_START
+          ? 0.92 + 0.08 * easeOutCubic(elapsed / HOLD_START)
+          : 1.0;
+
+        ctx.save();
+        ctx.translate(w / 2, h / 2);
+        ctx.scale(camScale, camScale);
+        ctx.translate(-w / 2, -h / 2);
+
+        // Scene 1: Golden Spark (0 - 1.4s)
+        if (elapsed < 1.8) {
+          var sp = clamp01(elapsed / 1.4);
+          var r = 6 + Math.sin(sp * Math.PI) * 14;
+          var grad = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, r * 4);
+          grad.addColorStop(0, "rgba(218, 166, 48, 0.95)");
+          grad.addColorStop(0.35, "rgba(212, 162, 55, 0.35)");
+          grad.addColorStop(1, "rgba(212, 162, 55, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(w / 2, h / 2, r * 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Scene 2: Hexagon trace & black hex formation (1.4 - 3.3s)
+        if (elapsed >= 1.2 && elapsed < HOLD_START) {
+          var hexTrace = clamp01((elapsed - 1.2) / 1.5);
+          var hexAlpha = easeOutCubic(clamp01((elapsed - 2.0) / 1.1));
+
+          if (hexAlpha > 0 && img.complete) {
+            ctx.save();
+            ctx.beginPath();
+            HEX_PTS.forEach(function (pt, idx) {
+              var px = lx + pt[0] * logoSize;
+              var py = ly + pt[1] * logoSize;
+              if (idx === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            });
+            ctx.closePath();
+            ctx.clip();
+            ctx.globalAlpha = hexAlpha;
+            ctx.fillStyle = "#111214";
+            ctx.fillRect(lx, ly, logoSize, logoSize);
+            ctx.restore();
+          }
+
+          if (hexTrace > 0 && hexTrace < 1) {
+            ctx.save();
+            ctx.strokeStyle = "#c89220";
+            ctx.lineWidth = 4;
+            ctx.shadowColor = "rgba(212, 162, 55, 0.7)";
+            ctx.shadowBlur = 14;
+            ctx.beginPath();
+            var totalSegs = 6;
+            var segFloat = hexTrace * totalSegs;
+            for (var s = 0; s < totalSegs; s++) {
+              var a = HEX_PTS[s];
+              var b = HEX_PTS[(s + 1) % 6];
+              var ax = lx + a[0] * logoSize, ay = ly + a[1] * logoSize;
+              var bx = lx + b[0] * logoSize, by = ly + b[1] * logoSize;
+              if (s === 0) ctx.moveTo(ax, ay);
+              if (segFloat >= s + 1) {
+                ctx.lineTo(bx, by);
+              } else if (segFloat > s) {
+                var frac = segFloat - s;
+                ctx.lineTo(ax + (bx - ax) * frac, ay + (by - ay) * frac);
+              }
+            }
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        // Scene 3 & 4: Liquid Gold M, i-stem, descending dot & reflection (3.3 - 6.8s)
+        if (elapsed >= 3.3 && elapsed < HOLD_START && img.complete) {
+          var mProg = easeOutCubic(clamp01((elapsed - 3.3) / 1.05));
+          var iProg = easeOutCubic(clamp01((elapsed - 4.35) / 0.7));
+          var dotProg = easeOutCubic(clamp01((elapsed - 4.65) / 0.85));
+
+          // M region (left up to 63.5%)
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(lx, ly, logoSize * 0.635 * mProg, logoSize);
+          ctx.clip();
+          ctx.drawImage(img, lx, ly, logoSize, logoSize);
+          ctx.restore();
+
+          // i stem region (x >= 63.5%, y >= 472/1254)
+          if (iProg > 0) {
+            var stemTop = ly + logoSize * 0.382;
+            var stemH = logoSize * (1 - 0.382);
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(lx + logoSize * 0.635, stemTop + stemH * (1 - iProg), logoSize * 0.365, stemH * iProg);
+            ctx.clip();
+            ctx.drawImage(img, lx, ly, logoSize, logoSize);
+            ctx.restore();
+          }
+
+          // i circular dot descending gently into exact position
+          if (dotProg > 0) {
+            var dotOffsetY = -logoSize * 0.14 * (1 - dotProg);
+            ctx.save();
+            ctx.globalAlpha = dotProg;
+            ctx.beginPath();
+            ctx.arc(lx + logoSize * 0.7159, ly + logoSize * 0.317 + dotOffsetY, logoSize * 0.09, 0, Math.PI * 2);
+            ctx.clip();
+            ctx.drawImage(img, lx, ly + dotOffsetY, logoSize, logoSize);
+            ctx.restore();
+          }
+
+          // Scene 4 reflection sweep (5.5 - 6.8s)
+          if (elapsed >= 5.5) {
+            var refP = (elapsed - 5.5) / 1.3;
+            var rx = lx + (-0.3 + refP * 1.6) * logoSize;
+            ctx.save();
+            ctx.beginPath();
+            HEX_PTS.forEach(function (pt, idx) {
+              var px = lx + pt[0] * logoSize;
+              var py = ly + pt[1] * logoSize;
+              if (idx === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            });
+            ctx.closePath();
+            ctx.clip();
+            var sheen = ctx.createLinearGradient(rx - 110, ly, rx + 110, ly + logoSize);
+            sheen.addColorStop(0, "rgba(255, 240, 185, 0)");
+            sheen.addColorStop(0.5, "rgba(255, 240, 185, 0.32)");
+            sheen.addColorStop(1, "rgba(255, 240, 185, 0)");
+            ctx.fillStyle = sheen;
+            ctx.fillRect(lx, ly, logoSize, logoSize);
+            ctx.restore();
+          }
+        }
+
+        ctx.restore();
+
+        // Scene 5: Exact final logo reference hold (6.8 - 8.8s)
+        if (elapsed >= HOLD_START) {
+          finalRef.classList.add("is-active");
+        } else {
+          finalRef.classList.remove("is-active");
+        }
+
+        var pct = (elapsed / DURATION) * 100;
+        bar.style.width = pct.toFixed(1) + "%";
+        timeEl.textContent = elapsed.toFixed(1) + "s / " + DURATION.toFixed(1) + "s";
+
+        var activeScene = elapsed < 1.4 ? 1 : elapsed < 3.3 ? 2 : elapsed < 5.5 ? 3 : elapsed < 6.8 ? 4 : 5;
+        scenes.forEach(function (el) {
+          el.classList.toggle("is-active", Number(el.dataset.s) === activeScene);
+        });
+
+        if (elapsed < DURATION) {
+          raf = requestAnimationFrame(drawFrame);
+        }
+      }
+
+      function replay() {
+        cancelAnimationFrame(raf);
+        finalRef.classList.remove("is-active");
+        t0 = null;
+        raf = requestAnimationFrame(drawFrame);
+      }
+
+      document.getElementById("btnReplay").addEventListener("click", replay);
+      document.getElementById("btnFullscreen").addEventListener("click", function () {
+        if (!document.fullscreenElement) stage.requestFullscreen && stage.requestFullscreen();
+        else document.exitFullscreen && document.exitFullscreen();
+      });
+      document.getElementById("btnExport4K").addEventListener("click", function () {
+        var exp = document.createElement("canvas");
+        exp.width = 3840;
+        exp.height = 2160;
+        var ectx = exp.getContext("2d");
+        ectx.fillStyle = "#f0ede4";
+        ectx.fillRect(0, 0, 3840, 2160);
+        if (img.complete) {
+          var size = 2160 * 0.68;
+          ectx.drawImage(img, (3840 - size) / 2, (2160 - size) / 2, size, size);
+        }
+        var link = document.createElement("a");
+        link.download = "morzen-mi-logo-4k.png";
+        link.href = exp.toDataURL("image/png");
+        link.click();
+      });
+
+      raf = requestAnimationFrame(drawFrame);
+    }, 550);
+  </script>
+</body>
+</html>
